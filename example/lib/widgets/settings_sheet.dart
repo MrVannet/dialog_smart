@@ -82,6 +82,7 @@ class SettingsPanel extends StatelessWidget {
 
 String styleLabel(SmartPopupStyle style) => switch (style.name) {
   'material3' => 'Material 3',
+  'ios' => 'iOS',
   'material3Expressive' => 'M3 Expressive',
   'liquidGlass' => 'Liquid Glass',
   'glassmorphism' => 'Glassmorphism',

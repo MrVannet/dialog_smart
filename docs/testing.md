@@ -27,6 +27,7 @@ flutter test tool/check_snippets_test.dart   # compiles the code in the gallerie
 flutter test tool/screenshots_test.dart      # renders the screenshots
 flutter test tool/component_screenshots_test.dart
 flutter test tool/style_screenshots_test.dart
+flutter test tool/badge_gif_test.dart        # draws the GIF of the badge dialog
 flutter test tool/galleries_test.dart        # writes the gallery guides and README pictures
 ```
 

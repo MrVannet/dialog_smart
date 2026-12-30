@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../animations/smart_animation.dart';
 import '../core/constants/smart_defaults.dart';
 import '../design_tokens/smart_tokens.dart';
+import '../styles/ios/ios_styles.dart' show IosControls;
 import '../styles/smart_popup_style.dart';
 import 'smart_glass_theme.dart';
 
@@ -161,8 +162,8 @@ class SmartAnimationTheme {
 
 /// Look and behaviour of every component in the package.
 ///
-/// Add it to the app's theme. Everything is optional: colours and text styles
-/// come from the Material theme by default.
+/// Add it to the app's theme. Everything is optional. Popups look like iOS by
+/// default; the other styles take their colours from the Material theme.
 ///
 /// ```dart
 /// ThemeData(
@@ -177,7 +178,7 @@ class SmartAnimationTheme {
 class SmartPopupTheme extends ThemeExtension<SmartPopupTheme> {
   /// Creates a theme.
   const SmartPopupTheme({
-    this.style = SmartPopupStyle.adaptive,
+    this.style = SmartPopupStyle.ios,
     this.themeMode,
     this.colors,
     this.typography = const SmartTypographyTokens(),
@@ -199,7 +200,8 @@ class SmartPopupTheme extends ThemeExtension<SmartPopupTheme> {
   /// [ThemeMode.system] follows the device, whatever the app does.
   final ThemeMode? themeMode;
 
-  /// Colours. Derived from the Material colour scheme when null.
+  /// Colours. When null, they are those of iOS in the iOS style and derived from
+  /// the Material colour scheme in the others.
   final SmartColorTokens? colors;
 
   /// Fonts and text styles.
@@ -293,9 +295,12 @@ class SmartPopupTheme extends ThemeExtension<SmartPopupTheme> {
 class SmartResolvedTheme {
   SmartResolvedTheme._(BuildContext context, this.theme)
     : brightness = Theme.of(context).brightness,
+      usesIosControls = IosControls.of(context),
       colors =
           theme.colors ??
-          SmartColorTokens.fromScheme(Theme.of(context).colorScheme),
+          (IosControls.of(context)
+              ? SmartColorTokens.ios(Theme.of(context).brightness)
+              : SmartColorTokens.fromScheme(Theme.of(context).colorScheme)),
       _text = Theme.of(context).textTheme,
       reduceMotion =
           theme.animation.respectReducedMotion &&
@@ -308,6 +313,9 @@ class SmartResolvedTheme {
 
   /// Whether the surroundings are light or dark.
   final Brightness brightness;
+
+  /// Whether this place is inside a popup with iOS controls.
+  final bool usesIosControls;
 
   /// The colours.
   final SmartColorTokens colors;
@@ -360,7 +368,7 @@ class SmartResolvedTheme {
     TextStyle(
       fontSize: 20,
       fontWeight: FontWeight.w700,
-      letterSpacing: -0.2,
+      letterSpacing: usesIosControls ? -0.45 : -0.2,
       color: colors.onSurface,
     ),
     theme.typography.title,
@@ -377,9 +385,9 @@ class SmartResolvedTheme {
   TextStyle get label => _style(
     _text.labelLarge,
     TextStyle(
-      fontSize: 15,
+      fontSize: usesIosControls ? 16 : 15,
       fontWeight: FontWeight.w600,
-      letterSpacing: 0,
+      letterSpacing: usesIosControls ? -0.3 : 0,
       color: colors.onSurface,
     ),
     theme.typography.label,

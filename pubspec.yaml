@@ -40,10 +40,10 @@ dev_dependencies:
 screenshots:
   - description: A sheet, a success dialog and a dark dialog open in turn.
     path: screenshots/demo.gif
-  - description: Options of a product in a Liquid Glass sheet.
-    path: screenshots/glass_product_sheet.png
-  - description: A cart in a dark glass sheet.
-    path: screenshots/glass_cart_dark.png
+  - description: Options of a product in an iOS sheet.
+    path: screenshots/ios_product_sheet.png
+  - description: A cart in a dark iOS sheet.
+    path: screenshots/ios_cart_dark.png
   - description: A product in a Material 3 dialog.
     path: screenshots/material_product_dialog.png
   - description: The cart as a side panel on a desktop.

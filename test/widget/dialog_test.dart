@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dialog_smart/dialog_smart.dart';
+import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -614,6 +615,138 @@ void main() {
         await tester.tap(find.text('OK'));
         await settle(tester);
       }
+    });
+  });
+
+  group('header dialog', () {
+    Finder header() => find
+        .ancestor(
+          of: find.byIcon(Icons.check_rounded),
+          matching: find.byType(ColoredBox),
+        )
+        .first;
+
+    testWidgets('fills the top of the card and returns the choice', (
+      tester,
+    ) async {
+      final context = await pumpHost(tester);
+      for (final (label, expected) in [('Yes', true), ('No', false)]) {
+        final result = SmartDialog.header(
+          context,
+          title: 'Are you sure?',
+          confirmText: 'Yes',
+          cancelText: 'No',
+        );
+        await settle(tester);
+        final card = tester.getRect(find.byType(SmartSurface));
+        final top = tester.getRect(header());
+        expect(top.topLeft, card.topLeft);
+        expect(top.width, card.width);
+        expect(
+          tester.getTopLeft(find.text('Are you sure?')).dy,
+          greaterThan(top.bottom),
+        );
+        await tester.tap(find.text(label));
+        await settle(tester);
+        expect(await result, expected);
+      }
+    });
+
+    double iconSize(WidgetTester tester) =>
+        tester.getRect(find.byIcon(Icons.check_rounded)).width;
+
+    testWidgets('the icon grows', (tester) async {
+      final context = await pumpHost(tester);
+      unawaited(SmartDialog.header(context, animation: SmartAnimation.fade));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(iconSize(tester), lessThan(10));
+      await settle(tester);
+      expect(iconSize(tester), moreOrLessEquals(48));
+    });
+
+    testWidgets('the icon does not move with reduced motion', (tester) async {
+      final context = await pumpHost(tester, reduceMotion: true);
+      unawaited(SmartDialog.header(context));
+      await tester.pump();
+      await tester.pump();
+      expect(iconSize(tester), moreOrLessEquals(48));
+      await settle(tester);
+    });
+
+    testWidgets('the buttons can be reached in a low window', (tester) async {
+      setSize(tester, const Size(640, 240));
+      final context = await pumpHost(tester);
+      final result = SmartDialog.header(context);
+      await settle(tester);
+      await tester.ensureVisible(find.text('OK'));
+      await settle(tester);
+      await tester.tap(find.text('OK'));
+      await settle(tester);
+      expect(await result, isTrue);
+    });
+  });
+
+  group('iOS style', () {
+    testWidgets('is the default and changes the controls', (tester) async {
+      final context = await pumpHost(tester, theme: const SmartPopupTheme());
+      unawaited(
+        SmartDialog.confirm(context, title: 'Sure?', message: 'Really?'),
+      );
+      await settle(tester);
+      final inside = tester.element(find.text('Sure?'));
+      expect(SmartPopupTheme.of(inside).usesIosControls, isTrue);
+      expect(
+        SmartPopupTheme.of(inside).colors.primary,
+        SmartColorTokens.ios(Brightness.light).primary,
+      );
+      final button = tester.widget<TextButton>(find.byType(TextButton).first);
+      expect(button.style!.shape!.resolve({}), isA<StadiumBorder>());
+      // Without an icon, the text starts at the edge.
+      expect(
+        tester.getTopLeft(find.text('Sure?')).dx,
+        tester.getTopLeft(find.text('Really?')).dx,
+      );
+      // The page around it is left alone.
+      expect(SmartPopupTheme.of(context).usesIosControls, isFalse);
+    });
+
+    testWidgets('has its own spinner', (tester) async {
+      final context = await pumpHost(tester, theme: const SmartPopupTheme());
+      SmartDialog.loading(context);
+      await settle(tester);
+      expect(find.byType(CupertinoActivityIndicator), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('uses the colours of the app when given', (tester) async {
+      const tint = Color(0xFF7A1FA2);
+      final context = await pumpHost(
+        tester,
+        theme: SmartPopupTheme(
+          colors: SmartColorTokens.ios(Brightness.light, tint: tint),
+        ),
+      );
+      unawaited(SmartDialog.info(context, title: 'Hi'));
+      await settle(tester);
+      final button = tester.widget<TextButton>(find.byType(TextButton).first);
+      expect(button.style!.backgroundColor!.resolve({}), tint);
+    });
+
+    testWidgets('does not leak into another style', (tester) async {
+      final context = await pumpHost(tester, theme: const SmartPopupTheme());
+      unawaited(SmartDialog.info(context, title: 'First'));
+      await settle(tester);
+      unawaited(
+        SmartDialog.info(
+          tester.element(find.text('First')),
+          title: 'Second',
+          style: SmartPopupStyle.material3,
+        ),
+      );
+      await settle(tester);
+      final inside = tester.element(find.text('Second'));
+      expect(SmartPopupTheme.of(inside).usesIosControls, isFalse);
     });
   });
 }

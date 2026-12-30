@@ -37,6 +37,8 @@ In an editor, the same text appears when you hover over a name.
 | `SmartDialog.warning` | `Future<bool?>` | Warns about something. |
 | `SmartDialog.info` | `Future<bool?>` | Informs about something. |
 | `SmartDialog.input` | `Future<String?>` | Asks for a line of text. |
+| `SmartDialog.badge` | `Future<bool?>` | Shows a message with a badge on the top edge and round, coloured buttons. |
+| `SmartDialog.header` | `Future<bool?>` | Shows a message below a coloured header with an animated icon. |
 | `SmartDialog.loading` | `SmartPopupController<void>` | Shows a loading dialog and returns a controller to close it. |
 | `SmartDialog.whileLoading` | `Future<T>` | Shows a loading dialog while `task` runs, and returns its result. |
 | `SmartDialog.progress` | `SmartPopupController<void>` | Shows a progress dialog and returns a controller to close it. |
@@ -94,6 +96,7 @@ In an editor, the same text appears when you hover over a name.
 | `SmartWarningDialog` | Warns about something. |
 | `SmartInfoDialog` | Informs about something. |
 | `SmartBadgeDialog` | A message with a bright badge on its top edge and round, coloured buttons. |
+| `SmartHeaderDialog` | A message below a coloured header with an animated icon. |
 | `SmartLoadingDialog` | Shows that something is running. |
 | `SmartProgressDialog` | Shows how far something is. |
 | `SmartDialogFrame` | The standard layout of a dialog: icon, title, message, content, actions. |

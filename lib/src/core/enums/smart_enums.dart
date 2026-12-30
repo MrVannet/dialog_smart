@@ -40,6 +40,9 @@ enum SmartActionKind {
   /// Text only.
   text,
 
+  /// Text only, in the colour of secondary text.
+  muted,
+
   /// Filled with the error colour, for destructive actions.
   danger,
 

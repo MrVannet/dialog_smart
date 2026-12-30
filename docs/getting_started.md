@@ -10,8 +10,8 @@ Needs Flutter 3.47 or later.
 
 ## Set up
 
-The package works without any setup: it takes its colours from your Material
-theme. Two additions are worth making.
+The package works without any setup: popups look like iOS on every platform, in
+light and dark mode. Two additions are worth making.
 
 **A theme** sets the style of all popups:
 

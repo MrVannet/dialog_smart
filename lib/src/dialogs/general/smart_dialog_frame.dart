@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import '../../animations/smart_reveal.dart';
 import '../../core/enums/smart_enums.dart';
 import '../../core/presentation/smart_popup.dart';
-import '../../localization/smart_dialog_localizations.dart';
+import '../../styles/ios/ios_styles.dart';
 import '../../styles/smart_popup_style.dart';
 import '../../styles/smart_surface.dart';
 import '../../themes/smart_popup_theme.dart';
@@ -23,6 +23,7 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
     super.key,
     this.badge,
     this.badgeSize = 88,
+    this.header,
     this.icon,
     this.title,
     this.message,
@@ -30,7 +31,7 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
     this.actions = const [],
     this.showClose = false,
     this.scrollable = true,
-    this.textAlign = TextAlign.center,
+    this.textAlign,
     this.padding,
     this.maxWidth,
     this.style,
@@ -47,6 +48,9 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
 
   /// Diameter of [badge], including the ring.
   final double badgeSize;
+
+  /// Shown at the top, from edge to edge. Scrolls with the content.
+  final Widget? header;
 
   /// Shown above the title.
   final Widget? icon;
@@ -69,8 +73,9 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
   /// Whether the frame scrolls [child]. Turn it off if [child] scrolls itself.
   final bool scrollable;
 
-  /// Alignment of the title and message.
-  final TextAlign textAlign;
+  /// Alignment of the title and message. Centred by default, except for iOS
+  /// controls without an icon, where the text starts at the edge.
+  final TextAlign? textAlign;
 
   /// Padding around everything.
   final EdgeInsets? padding;
@@ -206,12 +211,20 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
   Widget _buildContent(BuildContext context, EdgeInsets padding) {
     final theme = SmartPopupTheme.of(context);
     final gap = theme.spacing;
-    final centered = textAlign == TextAlign.center;
     final fills =
         SmartDialogPlacement.of(context) != SmartDialogLayout.centered;
     final icon = fills && badge != null
         ? SizedBox.square(dimension: badgeSize, child: badge)
         : this.icon;
+    final textAlign =
+        this.textAlign ??
+        (theme.usesIosControls &&
+                icon == null &&
+                badge == null &&
+                header == null
+            ? TextAlign.start
+            : TextAlign.center);
+    final centered = textAlign == TextAlign.center;
     final hasHeading = icon != null || title != null || message != null;
     final heading = Column(
       mainAxisSize: MainAxisSize.min,
@@ -277,27 +290,31 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
         final insets = bar == null || low
             ? padding
             : padding.copyWith(bottom: 0);
-        final Widget content = scrollable
-            ? SingleChildScrollView(
-                padding: insets,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [...body, ?child, if (low) ?bar],
-                ),
-              )
-            : Padding(
-                padding: insets,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ...body,
-                    if (child != null) Flexible(child: child!),
-                    if (low) ?bar,
-                  ],
-                ),
+        final padded = Padding(
+          padding: insets,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ...body,
+              if (child != null) scrollable ? child! : Flexible(child: child!),
+              if (low) ?bar,
+            ],
+          ),
+        );
+        final inner = header == null
+            ? padded
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  header!,
+                  scrollable ? padded : Flexible(child: padded),
+                ],
               );
+        final content = scrollable
+            ? SingleChildScrollView(child: inner)
+            : inner;
         return Stack(
           children: [
             Column(
@@ -314,10 +331,7 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
               PositionedDirectional(
                 top: math.max(4, padding.top - 16),
                 end: math.max(4, padding.right - 16),
-                child: IconButton(
-                  icon: const Icon(Icons.close_rounded),
-                  color: theme.colors.onSurfaceMuted,
-                  tooltip: SmartDialogLocalizations.of(context).close,
+                child: SmartCloseButton(
                   onPressed: () => SmartPopup.close<Object?>(context),
                 ),
               ),

@@ -42,8 +42,8 @@ such as `product` and `save`, which is in `example/lib/data`. Payments in the
 pictures are mocked.
 
 `SmartDialog` has functions for the common ones: `show`, `confirm`, `success`,
-`error`, `warning`, `info`, `badge`, `input`, `loading`, `whileLoading`, `progress`,
-`custom`, `fullscreen`, `showData`, `async`, `stream`, `listenable` and
+`error`, `warning`, `info`, `badge`, `header`, `input`, `loading`, `whileLoading`,
+`progress`, `custom`, `fullscreen`, `showData`, `async`, `stream`, `listenable` and
 `paymentResult`.
 
 On large windows, `SmartDialogOptions(layout: SmartDialogLayout.sidePanel)` shows
@@ -103,6 +103,7 @@ Set them in `SmartSheetOptions`.
     ].join('\n');
 
     const styles = {
+      SmartPopupStyle.ios: 'iOS',
       SmartPopupStyle.liquidGlass: 'Liquid Glass',
       SmartPopupStyle.glassmorphism: 'Glassmorphism',
       SmartPopupStyle.premiumDark: 'Premium dark',

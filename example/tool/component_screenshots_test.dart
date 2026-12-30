@@ -19,7 +19,7 @@ void main() {
           home: const ColourfulPage(),
           size: const Size(390, 760),
           pixelRatio: 1.5,
-          setUp: (app) => app.style = SmartPopupStyle.liquidGlass,
+          setUp: (app) => app.style = SmartPopupStyle.ios,
         );
         final popup = demo.build(DemoFlags(demo.flags));
         final context = tester.element(find.byType(ColourfulPage));
@@ -42,23 +42,40 @@ void main() {
   }
 
   for (final tone in SmartTone.values) {
-    testWidgets('badge ${tone.name}', (tester) async {
-      await pumpForScreenshot(
-        tester,
-        home: const ColourfulPage(),
-        size: const Size(390, 420),
-        pixelRatio: 1.5,
-        setUp: (app) => app.style = SmartPopupStyle.minimal,
-      );
-      SmartBadgeDialog(
-        tone: tone,
-        message: 'Dialog description here',
-        cancelText: 'Cancel',
-      ).present(tester.element(find.byType(ColourfulPage)));
-      await settleFrames(tester);
-      expect(tester.takeException(), isNull);
-      await savePng(tester, '../screenshots/badge/${tone.name}.png');
-      await finish(tester);
-    });
+    for (final (kind, dialog) in [
+      (
+        'badge',
+        SmartBadgeDialog(
+          tone: tone,
+          message: 'Dialog description here',
+          cancelText: 'Cancel',
+        ),
+      ),
+      (
+        'header',
+        SmartHeaderDialog(
+          tone: tone,
+          title: 'Are you sure?',
+          message: 'Do you want to log out?',
+          confirmText: 'Yes',
+          cancelText: 'No',
+        ),
+      ),
+    ]) {
+      testWidgets('$kind ${tone.name}', (tester) async {
+        await pumpForScreenshot(
+          tester,
+          home: const ColourfulPage(),
+          size: const Size(390, 420),
+          pixelRatio: 1.5,
+          setUp: (app) => app.style = SmartPopupStyle.ios,
+        );
+        dialog.present(tester.element(find.byType(ColourfulPage)));
+        await settleFrames(tester);
+        expect(tester.takeException(), isNull);
+        await savePng(tester, '../screenshots/$kind/${tone.name}.png');
+        await finish(tester);
+      });
+    }
   }
 }

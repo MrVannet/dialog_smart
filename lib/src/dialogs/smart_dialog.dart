@@ -192,6 +192,32 @@ abstract final class SmartDialog {
     onConfirm: onConfirm,
   ).open(context, _options(style, animation, options));
 
+  /// Shows a message below a coloured header with an animated icon.
+  /// True when the main button was pressed.
+  static Future<bool?> header(
+    BuildContext context, {
+    SmartTone tone = SmartTone.success,
+    String? title,
+    String? message,
+    Widget? icon,
+    Color? headerColor,
+    String? confirmText,
+    String? cancelText,
+    FutureOr<bool> Function()? onConfirm,
+    SmartPopupStyle? style,
+    SmartAnimation? animation,
+    SmartDialogOptions? options,
+  }) => SmartHeaderDialog(
+    tone: tone,
+    title: title,
+    message: message,
+    icon: icon,
+    headerColor: headerColor,
+    confirmText: confirmText,
+    cancelText: cancelText,
+    onConfirm: onConfirm,
+  ).open(context, _options(style, animation, options));
+
   /// Asks for a line of text. Null when cancelled.
   static Future<String?> input(
     BuildContext context, {

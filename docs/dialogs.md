@@ -5,8 +5,8 @@ such as `product` and `save`, which is in `example/lib/data`. Payments in the
 pictures are mocked.
 
 `SmartDialog` has functions for the common ones: `show`, `confirm`, `success`,
-`error`, `warning`, `info`, `badge`, `input`, `loading`, `whileLoading`, `progress`,
-`custom`, `fullscreen`, `showData`, `async`, `stream`, `listenable` and
+`error`, `warning`, `info`, `badge`, `header`, `input`, `loading`, `whileLoading`,
+`progress`, `custom`, `fullscreen`, `showData`, `async`, `stream`, `listenable` and
 `paymentResult`.
 
 On large windows, `SmartDialogOptions(layout: SmartDialogLayout.sidePanel)` shows
@@ -204,6 +204,21 @@ final result = await const SmartBadgeDialog(
   title: 'Leave without saving?',
   message: 'Your changes will be lost.',
   cancelText: 'Cancel',
+).open(context);
+```
+
+### SmartHeaderDialog
+
+A coloured header with an animated icon.
+
+<img src="../screenshots/dialogs/SmartHeaderDialog.png" width="260" alt="SmartHeaderDialog">
+
+```dart
+final result = await const SmartHeaderDialog(
+  title: 'Are you sure?',
+  message: 'Do you want to log out?',
+  confirmText: 'Yes',
+  cancelText: 'No',
 ).open(context);
 ```
 

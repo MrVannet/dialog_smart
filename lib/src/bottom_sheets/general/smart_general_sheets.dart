@@ -499,7 +499,12 @@ class SmartActionSheet<T extends Object?> extends SmartSheetWidget<T> {
                     ? theme.colors.error
                     : theme.colors.onSurface,
                 title: Text(action.label),
-                titleTextStyle: theme.label,
+                titleTextStyle: theme.usesIosControls
+                    ? theme.label.copyWith(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w400,
+                      )
+                    : theme.label,
                 subtitle: action.subtitle == null
                     ? null
                     : Text(action.subtitle!, style: theme.caption),

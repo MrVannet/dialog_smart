@@ -259,7 +259,9 @@ class SmartQuantityStepper extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: theme.colors.fill,
-          borderRadius: BorderRadius.circular(theme.radius.button),
+          borderRadius: BorderRadius.circular(
+            theme.usesIosControls ? 100 : theme.radius.button,
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

@@ -19,8 +19,8 @@ ThemeData(
 );
 ```
 
-Colours come from your `ColorScheme`. To set them separately, pass
-`SmartColorTokens`:
+The `ios` style has the colours of iOS. The other styles take them from your
+`ColorScheme`. To set them yourself, pass `SmartColorTokens`:
 
 ```dart
 SmartPopupTheme(
@@ -34,6 +34,7 @@ SmartPopupTheme(
 
 | Style | Look |
 | --- | --- |
+| `ios` | The default. The look of iOS on every platform: glass, system colours, capsule buttons and iOS controls |
 | `adaptive` | Liquid Glass on iOS and macOS, Material 3 elsewhere |
 | `material3` | Tonal surface and large corners |
 | `material3Expressive` | Stronger colour and larger corners |
@@ -43,6 +44,26 @@ SmartPopupTheme(
 | `premiumDark` | Always dark |
 | `floating` | Keeps a distance to the edges |
 | `edgeToEdge` | Uses the full width |
+
+## iOS
+
+The `ios` style also changes what is inside a popup: buttons, fields, chips,
+sliders, spinners and marks look like those of iOS, and nothing ripples. It is drawn
+by Flutter, so it is close to iOS but not Apple's own controls. The font stays that
+of your app: San Francisco may only be used on Apple systems, where Flutter picks it
+by itself.
+
+Use your brand colour instead of the blue:
+
+```dart
+SmartPopupTheme(
+  colors: SmartColorTokens.ios(Brightness.light, tint: Colors.deepPurple),
+);
+```
+
+In an app with a dark theme, give each `ThemeData` the tokens of its brightness.
+
+A custom style gets the same controls with `usesIosControls: true`.
 
 ## Your own style
 

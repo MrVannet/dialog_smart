@@ -7,6 +7,7 @@ import '../../core/constants/smart_defaults.dart';
 import '../../core/enums/smart_enums.dart';
 import '../../core/presentation/smart_popup.dart';
 import '../../localization/smart_dialog_localizations.dart';
+import '../../styles/ios/ios_styles.dart';
 import '../../styles/smart_popup_style.dart';
 import '../../styles/smart_surface.dart';
 import '../../themes/smart_popup_theme.dart';
@@ -158,10 +159,7 @@ class SmartSheetFrame<T extends Object?> extends StatelessWidget {
                 ),
                 ?trailing,
                 if (closable)
-                  IconButton(
-                    icon: const Icon(Icons.close_rounded),
-                    color: theme.colors.onSurfaceMuted,
-                    tooltip: SmartDialogLocalizations.of(context).close,
+                  SmartCloseButton(
                     onPressed: () => SmartPopup.close<Object?>(context),
                   ),
               ],
@@ -209,7 +207,9 @@ class SmartSheetFrame<T extends Object?> extends StatelessWidget {
           Container(
             padding: EdgeInsets.fromLTRB(side, gap.md, side, gap.lg),
             decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: theme.colors.outline)),
+              border: theme.usesIosControls
+                  ? null
+                  : Border(top: BorderSide(color: theme.colors.outline)),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
