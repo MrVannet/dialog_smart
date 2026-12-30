@@ -58,7 +58,9 @@ void main() {
     debugDisableShadows = true;
   });
 
-  for (final style in SmartPopupStyle.values.skip(1)) {
+  for (final style in SmartPopupStyle.values) {
+    // Looks like one of the others.
+    if (style == SmartPopupStyle.adaptive) continue;
     for (final brightness in Brightness.values) {
       golden(
         'dialog_${style.name}_${brightness.name}',
@@ -75,6 +77,16 @@ void main() {
     style: SmartPopupStyle.liquidGlass,
     brightness: Brightness.dark,
   );
+  for (final brightness in Brightness.values) {
+    for (final name in ['SmartFilterSheet', 'SmartPaymentMethodSheet']) {
+      golden(
+        'ios_${name}_${brightness.name}',
+        name,
+        style: SmartPopupStyle.ios,
+        brightness: brightness,
+      );
+    }
+  }
   golden('sheet_variant', 'SmartProductVariantSheet');
   golden('sheet_floating', 'SmartActionSheet', style: SmartPopupStyle.floating);
   golden('sheet_filter', 'SmartFilterSheet');

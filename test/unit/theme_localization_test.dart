@@ -32,6 +32,40 @@ void main() {
         }
       });
 
+      test('in the iOS style, ${brightness.name}', () {
+        final c = SmartColorTokens.ios(brightness);
+        final dark = brightness == Brightness.dark;
+        final tint = dark ? const Color(0xFF17171C) : Colors.white;
+        const backdrop = SmartBackdrop();
+        final surfaces = [
+          c.surface,
+          for (final page in [Colors.white, Colors.black])
+            Color.alphaBlend(
+              // The opacity of the iOS glass at the default intensity.
+              tint.withValues(alpha: 0.87),
+              Color.alphaBlend(
+                backdrop.color.withValues(alpha: backdrop.opacity),
+                page,
+              ),
+            ),
+        ];
+        for (final surface in surfaces) {
+          for (final below in [surface, Color.alphaBlend(c.fill, surface)]) {
+            expect(contrast(c.onSurface, below), greaterThan(4.5));
+            expect(contrast(c.onSurfaceMuted, below), greaterThan(4.5));
+          }
+        }
+        for (final tone in SmartTone.values) {
+          expect(contrast(c.onTone(tone), c.forTone(tone)), greaterThan(4.5));
+          expect(contrast(c.forTone(tone), c.surface), greaterThan(4.5));
+        }
+        // The blue button in the dark.
+        expect(
+          contrast(Colors.white, const Color(0xFF0A66E0)),
+          greaterThan(4.5),
+        );
+      });
+
       test('on glass up to the default intensity, ${brightness.name}', () {
         final c = SmartColorTokens.fromScheme(
           ColorScheme.fromSeed(seedColor: Colors.teal, brightness: brightness),

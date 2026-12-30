@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 
 import '../animations/smart_reveal.dart';
 import '../themes/smart_popup_theme.dart';
+import 'ios/ios_styles.dart';
 import 'liquid_glass/smart_glass.dart';
 import 'smart_popup_style.dart';
 
-/// Applies the brightness that a [style] or the popup theme asks for.
+/// Applies the brightness and the controls that a [style] or the popup theme
+/// asks for.
 ///
 /// Only rebuilds the Material theme when it differs from the surroundings.
 class SmartBrightness extends StatelessWidget {
@@ -22,6 +24,10 @@ class SmartBrightness extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final child = IosControls(
+      enabled: style.usesIosControls,
+      child: style.usesIosControls ? IosTheme(child: this.child) : this.child,
+    );
     final theme = Theme.of(context);
     final raw = SmartPopupTheme.raw(context);
     final wanted =

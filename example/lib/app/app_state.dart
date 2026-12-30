@@ -28,7 +28,7 @@ class AppState extends ChangeNotifier {
   final FakeShop shop;
 
   // Settings.
-  SmartPopupStyle style = SmartPopupStyle.liquidGlass;
+  SmartPopupStyle style = SmartPopupStyle.ios;
   Brightness brightness = Brightness.light;
   Locale locale = const Locale('en');
   String animation = 'scale';

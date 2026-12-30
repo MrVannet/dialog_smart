@@ -82,6 +82,7 @@ class SmartTextField extends StatelessWidget {
           borderRadius: BorderRadius.circular(theme.radius.md),
           borderSide: BorderSide(color: color, width: width),
         );
+    final outline = theme.usesIosControls ? Colors.transparent : colors.outline;
     return TextField(
       controller: controller,
       focusNode: focusNode,
@@ -110,8 +111,8 @@ class SmartTextField extends StatelessWidget {
           horizontal: 16,
           vertical: 14,
         ),
-        enabledBorder: border(colors.outline),
-        disabledBorder: border(colors.outline),
+        enabledBorder: border(outline),
+        disabledBorder: border(outline),
         focusedBorder: border(colors.primary, 2),
         errorBorder: border(colors.error),
         focusedErrorBorder: border(colors.error, 2),

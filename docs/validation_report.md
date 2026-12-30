@@ -7,10 +7,10 @@ Xcode 27.2 on an Apple silicon Mac (M4).
 | --- | --- |
 | `dart format .` | No changes needed |
 | `flutter analyze`, package and example | No issues |
-| `flutter test`, package | 867 passed: 132 unit and widget, 704 matrix, 31 golden |
-| `flutter test`, example | 220 passed |
-| Line coverage of the package | 94.0% (4630 of 4924 lines), golden tests included |
-| Dart code in the README and guides | 46 blocks compile |
+| `flutter test`, package | 1071 passed: 138 unit and widget, 896 matrix, 37 golden |
+| `flutter test`, example | 221 passed |
+| Line coverage of the package | 94.2% (4741 of 5035 lines), golden tests included |
+| Dart code in the README and guides | 48 blocks compile |
 | Code shown in the galleries | 124 variants compile |
 | BLoC, Firestore and Supabase examples | Compile against the current packages. Not run: no backend |
 | `flutter pub publish --dry-run` | 0 warnings |
@@ -45,6 +45,9 @@ dialog open and close six times over the product catalogue. Times in millisecond
 | Frames over 16.7 ms (60 Hz) | 0 | 0 |
 | Frames over 8.3 ms (120 Hz) | 0 | 0 |
 
+The iOS style, which was added later and is now the default, has not been measured. It
+draws its glass the same way as Liquid Glass.
+
 An earlier run, while other programs kept the processor busy, had 1 of 850 frames
 over 16.7 ms with Material 3 and 2 of 842 with Liquid Glass.
 
@@ -56,6 +59,7 @@ costs more.
 - Physical devices, apart from starting the app on one phone, and performance on
   phones.
 - The app on Windows and Linux, where it was only built.
+- The iOS style on an iPhone or iPad, and side by side with Apple's own controls.
 - Memory use. Tests only check that controllers, streams and subscriptions are
   released.
 - Manual use with VoiceOver, TalkBack or other assistive technology. The automated

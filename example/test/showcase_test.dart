@@ -41,10 +41,51 @@ void main() {
     }
   }
 
+  testWidgets('a GIF plays in the badge', (tester) async {
+    // A picture from an earlier test would wait for the clock of that test.
+    imageCache
+      ..clear()
+      ..clearLiveImages();
+    Future<Set<int>> frames({required bool reduceMotion}) async {
+      final seen = <int>{};
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(disableAnimations: reduceMotion),
+            child: SmartBadgeDialog(
+              icon: ClipOval(
+                child: Image.asset(
+                  'assets/animations/bell.gif',
+                  frameBuilder: (context, child, frame, _) {
+                    if (frame != null) seen.add(frame);
+                    return child;
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      for (var i = 0; i < 12; i++) {
+        // Frames are decoded in real time.
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 15)),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      return seen;
+    }
+
+    expect(await frames(reduceMotion: false), hasLength(greaterThan(3)));
+    expect(await frames(reduceMotion: true), hasLength(lessThan(2)));
+  });
+
   test('every kind of popup is in a gallery', () {
     expect(dialogDemos.map((demo) => demo.name).toSet(), hasLength(40));
     expect(sheetDemos.map((demo) => demo.name).toSet(), hasLength(24));
-    expect(SmartPopupStyle.values, hasLength(9));
+    expect(SmartPopupStyle.values, hasLength(10));
   });
 }
 

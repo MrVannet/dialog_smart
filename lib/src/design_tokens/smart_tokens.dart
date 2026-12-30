@@ -50,6 +50,34 @@ class SmartColorTokens {
     );
   }
 
+  /// The colours of iOS, made a little deeper where text would otherwise be
+  /// hard to read. [tint] replaces the blue.
+  factory SmartColorTokens.ios(Brightness brightness, {Color? tint}) {
+    final dark = brightness == Brightness.dark;
+    final primary =
+        tint ?? (dark ? const Color(0xFF4DA6FF) : const Color(0xFF0A66E0));
+    return SmartColorTokens(
+      surface: dark ? const Color(0xFF1C1C1E) : const Color(0xFFF2F2F7),
+      onSurface: dark ? Colors.white : Colors.black,
+      onSurfaceMuted: dark ? const Color(0xFFAEAEB6) : const Color(0xFF55555C),
+      fill: const Color(0xFF787880).withValues(alpha: dark ? 0.32 : 0.16),
+      outline: dark ? const Color(0x99636368) : const Color(0x333C3C43),
+      primary: primary,
+      onPrimary: primary.computeLuminance() > 0.18
+          ? Colors.black
+          : Colors.white,
+      success: dark ? const Color(0xFF4AD968) : const Color(0xFF007D2E),
+      onSuccess: dark ? Colors.black : Colors.white,
+      warning: dark ? const Color(0xFFFFA056) : const Color(0xFFB04A00),
+      onWarning: dark ? Colors.black : Colors.white,
+      error: dark ? const Color(0xFFFF6961) : const Color(0xFFD70015),
+      onError: dark ? Colors.black : Colors.white,
+      info: dark ? const Color(0xFF4DA6FF) : const Color(0xFF0A66E0),
+      onInfo: dark ? Colors.black : Colors.white,
+      rating: dark ? const Color(0xFFFFA056) : const Color(0xFFB04A00),
+    );
+  }
+
   /// Background of opaque popups.
   final Color surface;
 

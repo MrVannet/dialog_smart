@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../design_tokens/smart_tokens.dart';
 import '../themes/smart_glass_theme.dart';
 import '../themes/smart_popup_theme.dart';
+import 'ios/ios_styles.dart' as ios_styles;
 import 'liquid_glass/glass_styles.dart' as glass_styles;
 import 'material/material_styles.dart' as material_styles;
 import 'minimal/minimal_styles.dart' as minimal_styles;
@@ -73,9 +75,23 @@ final class SmartPopupStyle {
     this.name, {
     required this._surface,
     this.brightness,
+    this.usesIosControls = false,
   });
 
-  const SmartPopupStyle._(this.name, this._surface, [this.brightness]);
+  const SmartPopupStyle._(
+    this.name,
+    this._surface, {
+    this.brightness,
+    this.usesIosControls = false,
+  });
+
+  /// The look of iOS on every platform: glass, system colours, capsule buttons
+  /// and iOS controls. The default.
+  static const ios = SmartPopupStyle._(
+    'ios',
+    ios_styles.iosSurface,
+    usesIosControls: true,
+  );
 
   /// Glass on Apple platforms and Material 3 elsewhere.
   static const adaptive = SmartPopupStyle._(
@@ -117,7 +133,7 @@ final class SmartPopupStyle {
   static const premiumDark = SmartPopupStyle._(
     'premiumDark',
     minimal_styles.premiumDarkSurface,
-    Brightness.dark,
+    brightness: Brightness.dark,
   );
 
   /// Detached from the edges, with a deep shadow.
@@ -134,6 +150,7 @@ final class SmartPopupStyle {
 
   /// The built-in styles.
   static const List<SmartPopupStyle> values = [
+    ios,
     adaptive,
     material3,
     material3Expressive,
@@ -150,6 +167,10 @@ final class SmartPopupStyle {
 
   /// Forces the popup to be light or dark. Null follows the theme.
   final Brightness? brightness;
+
+  /// Whether buttons, fields and other controls look like those of iOS, with
+  /// the colours of [SmartColorTokens.ios].
+  final bool usesIosControls;
 
   final SmartSurfaceResolver _surface;
 

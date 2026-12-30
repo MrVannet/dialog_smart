@@ -7,7 +7,7 @@ lib/
     core/               Opening and closing popups, enums, small helpers
     design_tokens/      Colours, distances, corners, shadows, text
     themes/             SmartPopupTheme and its parts
-    styles/             Surfaces: Material, minimal, glass
+    styles/             Surfaces: iOS, Material, minimal, glass
     animations/         Transitions and effects
     dialogs/            General, feedback, dynamic, e-commerce
     bottom_sheets/      General, selection, dynamic, e-commerce

@@ -19,7 +19,7 @@ void main() {
           home: const ColourfulPage(),
           size: const Size(390, 760),
           pixelRatio: 1.5,
-          setUp: (app) => app.style = SmartPopupStyle.liquidGlass,
+          setUp: (app) => app.style = SmartPopupStyle.ios,
         );
         final popup = demo.build(DemoFlags(demo.flags));
         final context = tester.element(find.byType(ColourfulPage));
@@ -68,7 +68,7 @@ void main() {
           home: const ColourfulPage(),
           size: const Size(390, 420),
           pixelRatio: 1.5,
-          setUp: (app) => app.style = SmartPopupStyle.minimal,
+          setUp: (app) => app.style = SmartPopupStyle.ios,
         );
         dialog.present(tester.element(find.byType(ColourfulPage)));
         await settleFrames(tester);

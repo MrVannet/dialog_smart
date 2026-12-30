@@ -103,6 +103,7 @@ Set them in `SmartSheetOptions`.
     ].join('\n');
 
     const styles = {
+      SmartPopupStyle.ios: 'iOS',
       SmartPopupStyle.liquidGlass: 'Liquid Glass',
       SmartPopupStyle.glassmorphism: 'Glassmorphism',
       SmartPopupStyle.premiumDark: 'Premium dark',

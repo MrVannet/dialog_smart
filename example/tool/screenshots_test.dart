@@ -80,23 +80,31 @@ void main() {
     home: ShowcaseScreen(demo: dialogDemos[1]),
     size: const Size(1280, 860),
   );
-  shot(
-    'glass_product_sheet',
-    home: catalog,
-    open: (context) =>
-        SmartProductVariantSheet(product: samples.product).open(context),
-  );
-  shot(
-    'glass_cart_dark',
-    home: catalog,
-    setUp: (app) => app.brightness = Brightness.dark,
-    open: (context) => SmartCartSheet(
-      cart: samples.cart,
-      onQuantityChanged: (_, _) {},
-      onRemove: (_) {},
-      onApplyCoupon: (_) => null,
-    ).open(context),
-  );
+  for (final (name, style) in [
+    ('ios', SmartPopupStyle.ios),
+    ('glass', SmartPopupStyle.liquidGlass),
+  ]) {
+    shot(
+      '${name}_product_sheet',
+      home: catalog,
+      setUp: (app) => app.style = style,
+      open: (context) =>
+          SmartProductVariantSheet(product: samples.product).open(context),
+    );
+    shot(
+      '${name}_cart_dark',
+      home: catalog,
+      setUp: (app) => app
+        ..style = style
+        ..brightness = Brightness.dark,
+      open: (context) => SmartCartSheet(
+        cart: samples.cart,
+        onQuantityChanged: (_, _) {},
+        onRemove: (_) {},
+        onApplyCoupon: (_) => null,
+      ).open(context),
+    );
+  }
   shot(
     'material_product_dialog',
     home: catalog,

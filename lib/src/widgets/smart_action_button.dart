@@ -8,6 +8,7 @@ import '../animations/smart_effects.dart';
 import '../core/constants/smart_defaults.dart';
 import '../core/enums/smart_enums.dart';
 import '../localization/smart_dialog_localizations.dart';
+import '../styles/ios/ios_styles.dart';
 import '../themes/smart_popup_theme.dart';
 
 /// A button that shows progress while its callback runs.
@@ -122,7 +123,19 @@ class _SmartActionButtonState extends State<SmartActionButton> {
     final theme = SmartPopupTheme.of(context);
     final colors = theme.colors;
     final busy = _busy || widget.isLoading;
+    final ios = theme.usesIosControls;
     final (background, foreground, border) = switch (widget.kind) {
+      // In the dark, the blue of text is too light for white text on it.
+      SmartActionKind.primary
+          when ios &&
+              theme.theme.colors == null &&
+              theme.brightness == Brightness.dark =>
+        (const Color(0xFF0A66E0), Colors.white, null),
+      SmartActionKind.tonal || SmartActionKind.outlined when ios => (
+        colors.fill,
+        colors.onSurface,
+        null,
+      ),
       SmartActionKind.primary => (colors.primary, colors.onPrimary, null),
       SmartActionKind.tonal => (
         colors.primary.withValues(alpha: 0.13),
@@ -168,7 +181,9 @@ class _SmartActionButtonState extends State<SmartActionButton> {
         ),
         visualDensity: VisualDensity.standard,
         tapTargetSize: MaterialTapTargetSize.padded,
-        textStyle: WidgetStatePropertyAll(theme.label),
+        textStyle: WidgetStatePropertyAll(
+          ios ? theme.label.copyWith(fontSize: 17) : theme.label,
+        ),
         backgroundColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.disabled)
               ? background.a == 0
@@ -197,9 +212,11 @@ class _SmartActionButtonState extends State<SmartActionButton> {
               : border,
         ),
         shape: WidgetStatePropertyAll(
-          RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(theme.radius.button),
-          ),
+          ios
+              ? const StadiumBorder()
+              : RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(theme.radius.button),
+                ),
         ),
       ),
       child: Stack(
@@ -228,13 +245,9 @@ class _SmartActionButtonState extends State<SmartActionButton> {
           ),
           if (busy)
             Builder(
-              builder: (context) => SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.4,
-                  color: DefaultTextStyle.of(context).style.color,
-                  semanticsLabel: SmartDialogLocalizations.of(context).loading,
-                ),
+              builder: (context) => SmartSpinner(
+                color: DefaultTextStyle.of(context).style.color,
+                semanticsLabel: SmartDialogLocalizations.of(context).loading,
               ),
             ),
         ],

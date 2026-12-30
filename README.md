@@ -7,14 +7,14 @@
 ![Flutter 3.47+](https://img.shields.io/badge/Flutter-3.47%2B-02569B.svg?logo=flutter)
 ![Platforms](https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20web%20%7C%20macos%20%7C%20windows%20%7C%20linux-555.svg)
 
-Dialogs, bottom sheets and shop components in nine styles, from Material 3 to
-Liquid Glass. They load your data, return typed results and adapt to phones,
+Dialogs, bottom sheets and shop components that look like iOS on every
+platform, with nine more styles from Material 3 to Liquid Glass. They load your data, return typed results and adapt to phones,
 tablets and desktops.
 
 | | | |
 | :---: | :---: | :---: |
-| <img src="screenshots/demo.gif" width="250" alt="A sheet, a success dialog and a dark dialog open one after another"> | <img src="screenshots/glass_product_sheet.png" width="250" alt="Options of a product in a glass sheet"> | <img src="screenshots/glass_cart_dark.png" width="250" alt="A cart in a dark glass sheet"> |
-| Animated demo | Liquid Glass | Dark mode |
+| <img src="screenshots/demo.gif" width="250" alt="A sheet, a success dialog and a dark dialog open one after another"> | <img src="screenshots/ios_product_sheet.png" width="250" alt="Options of a product in an iOS sheet"> | <img src="screenshots/ios_cart_dark.png" width="250" alt="A cart in a dark iOS sheet"> |
+| Animated demo | iOS style | Dark mode |
 
 Every image is rendered from the real widgets.
 
@@ -22,7 +22,9 @@ Every image is rendered from the real widgets.
 
 - **40 dialogs and 24 bottom sheets**: alerts, confirmation, input, progress,
   selection, search, filters, and everything from a product to order tracking.
-- **Nine styles**: adaptive, Material 3, Material 3 Expressive, Liquid Glass,
+- **iOS style by default**, on Android, web and desktop too: glass, system colours,
+  capsule buttons and iOS controls, in light and dark mode.
+- **Nine more styles**: adaptive, Material 3, Material 3 Expressive, Liquid Glass,
   glassmorphism, minimal, premium dark, floating and edge-to-edge. Or your own.
 - **Your data**: from an object, a `Future`, a `Stream` or a `Listenable`, with
   loading, empty, error, retry, refresh, paging and search built in.
@@ -48,13 +50,14 @@ import 'package:dialog_smart/dialog_smart.dart';
 
 ## Quick start
 
-Add a theme once. Without it, the package follows your Material theme.
+Popups look like iOS without any setup. Add a theme to change that, and the delegate
+for texts in the language of your app.
 
 ```dart
 MaterialApp(
   theme: ThemeData(
     colorSchemeSeed: const Color(0xFF4F46E5),
-    extensions: const [SmartPopupTheme(style: SmartPopupStyle.liquidGlass)],
+    extensions: const [SmartPopupTheme(style: SmartPopupStyle.ios)],
   ),
   localizationsDelegates: const [
     SmartDialogLocalizations.delegate,
@@ -116,33 +119,35 @@ if (selection != null) {
 ### Styles
 
 One line changes the look of everything:
-`SmartPopupTheme(style: SmartPopupStyle.liquidGlass)`. The ninth style, `adaptive`,
-is Liquid Glass on iOS and macOS and Material 3 elsewhere.
+`SmartPopupTheme(style: SmartPopupStyle.liquidGlass)`. `SmartPopupStyle.ios` is the
+default. The tenth style, `adaptive`, is Liquid Glass on iOS and macOS and Material 3 elsewhere.
 
 <!-- styles: written by example/tool/galleries_test.dart -->
 
 | | | | |
 | :---: | :---: | :---: | :---: |
-| <img src="screenshots/styles/liquidGlass_dialog.png" width="190" alt="Liquid Glass dialog"> | <img src="screenshots/styles/liquidGlass_sheet.png" width="190" alt="Liquid Glass sheet"> | <img src="screenshots/styles/glassmorphism_dialog.png" width="190" alt="Glassmorphism dialog"> | <img src="screenshots/styles/glassmorphism_sheet.png" width="190" alt="Glassmorphism sheet"> |
-| Liquid Glass dialog | Liquid Glass sheet | Glassmorphism dialog | Glassmorphism sheet |
-| <img src="screenshots/styles/premiumDark_dialog.png" width="190" alt="Premium dark dialog"> | <img src="screenshots/styles/premiumDark_sheet.png" width="190" alt="Premium dark sheet"> | <img src="screenshots/styles/floating_dialog.png" width="190" alt="Floating dialog"> | <img src="screenshots/styles/floating_sheet.png" width="190" alt="Floating sheet"> |
-| Premium dark dialog | Premium dark sheet | Floating dialog | Floating sheet |
-| <img src="screenshots/styles/material3_dialog.png" width="190" alt="Material 3 dialog"> | <img src="screenshots/styles/material3_sheet.png" width="190" alt="Material 3 sheet"> | <img src="screenshots/styles/material3Expressive_dialog.png" width="190" alt="Material 3 Expressive dialog"> | <img src="screenshots/styles/material3Expressive_sheet.png" width="190" alt="Material 3 Expressive sheet"> |
-| Material 3 dialog | Material 3 sheet | Material 3 Expressive dialog | Material 3 Expressive sheet |
-| <img src="screenshots/styles/minimal_dialog.png" width="190" alt="Minimal dialog"> | <img src="screenshots/styles/minimal_sheet.png" width="190" alt="Minimal sheet"> | <img src="screenshots/styles/edgeToEdge_dialog.png" width="190" alt="Edge-to-edge dialog"> | <img src="screenshots/styles/edgeToEdge_sheet.png" width="190" alt="Edge-to-edge sheet"> |
-| Minimal dialog | Minimal sheet | Edge-to-edge dialog | Edge-to-edge sheet |
+| <img src="screenshots/styles/ios_dialog.png" width="190" alt="iOS dialog"> | <img src="screenshots/styles/ios_sheet.png" width="190" alt="iOS sheet"> | <img src="screenshots/styles/liquidGlass_dialog.png" width="190" alt="Liquid Glass dialog"> | <img src="screenshots/styles/liquidGlass_sheet.png" width="190" alt="Liquid Glass sheet"> |
+| iOS dialog | iOS sheet | Liquid Glass dialog | Liquid Glass sheet |
+| <img src="screenshots/styles/glassmorphism_dialog.png" width="190" alt="Glassmorphism dialog"> | <img src="screenshots/styles/glassmorphism_sheet.png" width="190" alt="Glassmorphism sheet"> | <img src="screenshots/styles/premiumDark_dialog.png" width="190" alt="Premium dark dialog"> | <img src="screenshots/styles/premiumDark_sheet.png" width="190" alt="Premium dark sheet"> |
+| Glassmorphism dialog | Glassmorphism sheet | Premium dark dialog | Premium dark sheet |
+| <img src="screenshots/styles/floating_dialog.png" width="190" alt="Floating dialog"> | <img src="screenshots/styles/floating_sheet.png" width="190" alt="Floating sheet"> | <img src="screenshots/styles/material3_dialog.png" width="190" alt="Material 3 dialog"> | <img src="screenshots/styles/material3_sheet.png" width="190" alt="Material 3 sheet"> |
+| Floating dialog | Floating sheet | Material 3 dialog | Material 3 sheet |
+| <img src="screenshots/styles/material3Expressive_dialog.png" width="190" alt="Material 3 Expressive dialog"> | <img src="screenshots/styles/material3Expressive_sheet.png" width="190" alt="Material 3 Expressive sheet"> | <img src="screenshots/styles/minimal_dialog.png" width="190" alt="Minimal dialog"> | <img src="screenshots/styles/minimal_sheet.png" width="190" alt="Minimal sheet"> |
+| Material 3 Expressive dialog | Material 3 Expressive sheet | Minimal dialog | Minimal sheet |
+| <img src="screenshots/styles/edgeToEdge_dialog.png" width="190" alt="Edge-to-edge dialog"> | <img src="screenshots/styles/edgeToEdge_sheet.png" width="190" alt="Edge-to-edge sheet"> | | |
+| Edge-to-edge dialog | Edge-to-edge sheet | | |
 
 <!-- end of styles -->
 
 ### Dialogs
 
-All 40, in the Liquid Glass style. Select a name for its code.
+All 40, in the iOS style. Select a name for its code.
 Payments in the pictures are mocked.
 
 #### Badge dialogs
 
 A bright badge on the top edge and round, coloured buttons. It has five tones and
-works in every style; these pictures use `SmartPopupStyle.minimal`.
+works in every style.
 
 | | | | |
 | :---: | :---: | :---: | :---: |
@@ -158,6 +163,22 @@ final confirmed = await SmartDialog.badge(
   cancelText: 'Cancel',
 );
 ```
+
+The `icon` can be any widget, such as an animated GIF. This one fills the badge:
+
+<img src="screenshots/badge/gif.gif" width="190" alt="Badge dialog with a ringing bell">
+
+```dart
+SmartDialog.badge(
+  context,
+  icon: ClipOval(child: Image.asset('assets/animations/bell.gif')),
+  title: 'New message',
+  message: 'Do you want to read it now?',
+);
+```
+
+Add the file to the assets of your app. Flutter shows only the first frame to people
+who prefer less motion.
 
 #### Header dialogs
 
@@ -239,7 +260,7 @@ final leave = await SmartDialog.header(
 
 ### Bottom sheets
 
-All 24, in the Liquid Glass style. Select a name for its code.
+All 24, in the iOS style. Select a name for its code.
 
 <!-- sheets: written by example/tool/galleries_test.dart -->
 
@@ -297,7 +318,7 @@ All 24, in the Liquid Glass style. Select a name for its code.
 
 | | |
 | :---: | :---: |
-| <img src="screenshots/glass_cart_dark.png" width="250" alt="A cart in a dark glass sheet"> | <img src="screenshots/khmer.png" width="250" alt="Khmer"> |
+| <img src="screenshots/ios_cart_dark.png" width="250" alt="A cart in a dark iOS sheet"> | <img src="screenshots/khmer.png" width="250" alt="Khmer"> |
 | Dark mode | Khmer |
 
 <img src="screenshots/side_panel_desktop.png" width="760" alt="A cart as a side panel on a desktop">

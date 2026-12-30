@@ -52,11 +52,16 @@ class SmartSelectableTile extends StatelessWidget {
     final theme = SmartPopupTheme.of(context);
     final colors = theme.colors;
     final enabled = onTap != null;
+    final ios = theme.usesIosControls;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(theme.radius.md),
       side: isOutlined
           ? BorderSide(
-              color: isSelected ? colors.primary : colors.outline,
+              color: isSelected
+                  ? colors.primary
+                  : ios
+                  ? Colors.transparent
+                  : colors.outline,
               width: isSelected ? 2 : 1,
             )
           : BorderSide.none,
@@ -76,7 +81,9 @@ class SmartSelectableTile extends StatelessWidget {
               duration: theme.motion(const Duration(milliseconds: 160)),
               decoration: ShapeDecoration(
                 shape: shape,
-                color: isSelected
+                color: ios
+                    ? (isOutlined ? colors.fill : Colors.transparent)
+                    : isSelected
                     ? colors.primary.withValues(alpha: 0.10)
                     : Colors.transparent,
               ),
@@ -111,7 +118,17 @@ class SmartSelectableTile extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(title, style: theme.label),
+                              Text(
+                                title,
+                                style: ios
+                                    ? theme.label.copyWith(
+                                        fontSize: 17,
+                                        fontWeight: isOutlined
+                                            ? FontWeight.w600
+                                            : FontWeight.w400,
+                                      )
+                                    : theme.label,
+                              ),
                               if (subtitle != null)
                                 DefaultTextStyle.merge(
                                   style: theme.caption,
@@ -130,16 +147,25 @@ class SmartSelectableTile extends StatelessWidget {
                         if (showMark) ...[
                           SizedBox(width: theme.spacing.md),
                           Icon(
-                            isMultiple
+                            ios
+                                ? (isMultiple
+                                      ? (isSelected
+                                            ? Icons.check_circle_rounded
+                                            : Icons.circle_outlined)
+                                      : Icons.check_rounded)
+                                : isMultiple
                                 ? (isSelected
                                       ? Icons.check_box_rounded
                                       : Icons.check_box_outline_blank_rounded)
                                 : (isSelected
                                       ? Icons.radio_button_checked_rounded
                                       : Icons.radio_button_off_rounded),
-                            size: 22,
+                            size: ios ? 24 : 22,
                             color: isSelected
                                 ? colors.primary
+                                // iOS only marks the chosen row.
+                                : ios && !isMultiple
+                                ? Colors.transparent
                                 : colors.onSurfaceMuted,
                           ),
                         ],

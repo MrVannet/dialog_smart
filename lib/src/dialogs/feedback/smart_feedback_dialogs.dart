@@ -9,6 +9,7 @@ import '../../core/enums/smart_enums.dart';
 import '../../design_tokens/smart_tokens.dart';
 import '../../localization/smart_dialog_localizations.dart';
 import '../../localization/smart_format.dart';
+import '../../styles/ios/ios_styles.dart';
 import '../../themes/smart_popup_theme.dart';
 import '../../widgets/smart_action_bar.dart';
 import '../general/smart_dialog_frame.dart';
@@ -331,14 +332,16 @@ class SmartBadgeDialog extends _SmartToneDialog {
   Widget build(BuildContext context) => _buildFrame(
     context,
     badge: ExcludeSemantics(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: _background(context),
-          shape: BoxShape.circle,
-        ),
-        child: IconTheme.merge(
-          data: IconThemeData(color: _foreground(context), size: 48),
-          child: Center(child: icon ?? buildIcon(context)),
+      child: Builder(
+        builder: (context) => DecoratedBox(
+          decoration: BoxDecoration(
+            color: _background(context),
+            shape: BoxShape.circle,
+          ),
+          child: IconTheme.merge(
+            data: IconThemeData(color: _foreground(context), size: 48),
+            child: Center(child: icon ?? buildIcon(context)),
+          ),
         ),
       ),
     ),
@@ -386,55 +389,59 @@ class SmartHeaderDialog extends _SmartToneDialog {
 
   @override
   Widget build(BuildContext context) {
-    final color = _foreground(context);
     return _buildFrame(
       context,
       header: ExcludeSemantics(
-        child: ColoredBox(
-          color: _background(context),
-          child: SizedBox(
-            height: headerHeight,
-            child: Center(
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(
-                  begin: SmartPopupTheme.of(context).reduceMotion ? 1 : 0,
-                  end: 1,
-                ),
-                duration: const Duration(milliseconds: 700),
-                // The ring grows first, then the icon.
-                builder: (context, t, child) => Transform.scale(
-                  scale: const Interval(
-                    0,
-                    0.7,
-                    curve: Curves.easeOutBack,
-                  ).transform(t),
-                  child: Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: color.withValues(alpha: 0.6),
-                        width: 3,
-                      ),
+        child: Builder(
+          builder: (context) {
+            final color = _foreground(context);
+            return ColoredBox(
+              color: _background(context),
+              child: SizedBox(
+                height: headerHeight,
+                child: Center(
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(
+                      begin: SmartPopupTheme.of(context).reduceMotion ? 1 : 0,
+                      end: 1,
                     ),
-                    child: Transform.scale(
+                    duration: const Duration(milliseconds: 700),
+                    // The ring grows first, then the icon.
+                    builder: (context, t, child) => Transform.scale(
                       scale: const Interval(
-                        0.35,
-                        1,
+                        0,
+                        0.7,
                         curve: Curves.easeOutBack,
                       ).transform(t),
-                      child: child,
+                      child: Container(
+                        width: 80,
+                        height: 80,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: color.withValues(alpha: 0.6),
+                            width: 3,
+                          ),
+                        ),
+                        child: Transform.scale(
+                          scale: const Interval(
+                            0.35,
+                            1,
+                            curve: Curves.easeOutBack,
+                          ).transform(t),
+                          child: child,
+                        ),
+                      ),
+                    ),
+                    child: IconTheme.merge(
+                      data: IconThemeData(color: color, size: 48),
+                      child: Center(child: icon ?? buildIcon(context)),
                     ),
                   ),
                 ),
-                child: IconTheme.merge(
-                  data: IconThemeData(color: color, size: 48),
-                  child: Center(child: icon ?? buildIcon(context)),
-                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );
@@ -461,23 +468,23 @@ class SmartLoadingDialog extends SmartDialogWidget<void> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SmartPopupTheme.of(context);
     final text = message ?? SmartDialogLocalizations.of(context).loading;
     return SmartDialogFrame<void>(
       maxWidth: 280,
       semanticLabel: text,
       child: SmartLiveRegion(
         label: text,
-        child: Column(
-          children: [
-            indicator ??
-                const SizedBox.square(
-                  dimension: 40,
-                  child: CircularProgressIndicator(strokeWidth: 3.5),
-                ),
-            SizedBox(height: theme.spacing.lg),
-            Text(text, style: theme.label, textAlign: TextAlign.center),
-          ],
+        child: Builder(
+          builder: (context) {
+            final theme = SmartPopupTheme.of(context);
+            return Column(
+              children: [
+                indicator ?? const SmartSpinner(size: 40, strokeWidth: 3.5),
+                SizedBox(height: theme.spacing.lg),
+                Text(text, style: theme.label, textAlign: TextAlign.center),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -517,7 +524,6 @@ class SmartProgressDialog extends SmartDialogWidget<void> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SmartPopupTheme.of(context);
     final texts = SmartDialogLocalizations.of(context);
     return SmartDialogFrame<void>(
       title: title ?? texts.loading,
@@ -535,32 +541,35 @@ class SmartProgressDialog extends SmartDialogWidget<void> {
       ],
       child: ValueListenableBuilder<double?>(
         valueListenable: progress,
-        builder: (context, value, _) => Column(
-          children: [
-            TweenAnimationBuilder<double>(
-              tween: Tween(end: value ?? 0),
-              duration: theme.motion(),
-              builder: (context, animated, _) => LinearProgressIndicator(
-                value: value == null ? null : animated,
-                minHeight: 8,
-                borderRadius: BorderRadius.circular(8),
-                backgroundColor: theme.colors.fill,
-                semanticsLabel: title ?? texts.loading,
-              ),
-            ),
-            if (value != null)
-              Padding(
-                padding: EdgeInsets.only(top: theme.spacing.sm),
-                // The indicator already reads the value out.
-                child: ExcludeSemantics(
-                  child: Text(
-                    SmartFormat.of(context).percent(value),
-                    style: theme.caption,
-                  ),
+        builder: (context, value, _) {
+          final theme = SmartPopupTheme.of(context);
+          return Column(
+            children: [
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: value ?? 0),
+                duration: theme.motion(),
+                builder: (context, animated, _) => LinearProgressIndicator(
+                  value: value == null ? null : animated,
+                  minHeight: 8,
+                  borderRadius: BorderRadius.circular(8),
+                  backgroundColor: theme.colors.fill,
+                  semanticsLabel: title ?? texts.loading,
                 ),
               ),
-          ],
-        ),
+              if (value != null)
+                Padding(
+                  padding: EdgeInsets.only(top: theme.spacing.sm),
+                  // The indicator already reads the value out.
+                  child: ExcludeSemantics(
+                    child: Text(
+                      SmartFormat.of(context).percent(value),
+                      style: theme.caption,
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }

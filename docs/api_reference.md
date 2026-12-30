@@ -37,6 +37,8 @@ In an editor, the same text appears when you hover over a name.
 | `SmartDialog.warning` | `Future<bool?>` | Warns about something. |
 | `SmartDialog.info` | `Future<bool?>` | Informs about something. |
 | `SmartDialog.input` | `Future<String?>` | Asks for a line of text. |
+| `SmartDialog.badge` | `Future<bool?>` | Shows a message with a badge on the top edge and round, coloured buttons. |
+| `SmartDialog.header` | `Future<bool?>` | Shows a message below a coloured header with an animated icon. |
 | `SmartDialog.loading` | `SmartPopupController<void>` | Shows a loading dialog and returns a controller to close it. |
 | `SmartDialog.whileLoading` | `Future<T>` | Shows a loading dialog while `task` runs, and returns its result. |
 | `SmartDialog.progress` | `SmartPopupController<void>` | Shows a progress dialog and returns a controller to close it. |

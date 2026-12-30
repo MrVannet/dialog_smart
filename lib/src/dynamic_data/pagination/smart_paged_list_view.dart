@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../accessibility/smart_accessibility.dart';
 import '../../core/enums/smart_enums.dart';
 import '../../localization/smart_dialog_localizations.dart';
+import '../../styles/ios/ios_styles.dart';
 import '../../themes/smart_popup_theme.dart';
 import '../../widgets/smart_action_button.dart';
 import '../builders/smart_data_builder.dart';
@@ -139,13 +140,7 @@ class _Footer extends StatelessWidget {
       padding: EdgeInsets.all(theme.spacing.lg),
       child: Center(
         child: controller.loadMoreError == null
-            ? SizedBox.square(
-                dimension: 24,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.4,
-                  semanticsLabel: texts.loading,
-                ),
-              )
+            ? SmartSpinner(size: 24, semanticsLabel: texts.loading)
             : Column(
                 children: [
                   SmartLiveRegion(
