@@ -283,6 +283,10 @@ Map<String, SmartDialogWidget<Object?>> allDialogs() => {
   ),
   'SmartWarningDialog': const SmartWarningDialog(message: 'Low battery'),
   'SmartInfoDialog': const SmartInfoDialog(message: 'New version'),
+  'SmartBadgeDialog': const SmartBadgeDialog(
+    message: 'Low battery',
+    cancelText: 'Cancel',
+  ),
   'SmartLoadingDialog': const SmartLoadingDialog(),
   'SmartProgressDialog': SmartProgressDialog(
     progress: ValueNotifier(0.4),

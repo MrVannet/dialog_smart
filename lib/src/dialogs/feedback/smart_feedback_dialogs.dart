@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../accessibility/smart_accessibility.dart';
 import '../../animations/smart_effects.dart';
 import '../../core/enums/smart_enums.dart';
+import '../../design_tokens/smart_tokens.dart';
 import '../../localization/smart_dialog_localizations.dart';
 import '../../localization/smart_format.dart';
 import '../../themes/smart_popup_theme.dart';
@@ -187,6 +188,130 @@ class SmartInfoDialog extends SmartFeedbackDialog {
 
   @override
   String defaultTitle(SmartDialogLocalizations texts) => texts.info;
+}
+
+/// A message with a bright badge on its top edge and round, coloured buttons.
+///
+/// ```dart
+/// final confirmed = await const SmartBadgeDialog(
+///   title: 'Leave without saving?',
+///   message: 'Your changes will be lost.',
+///   cancelText: 'Cancel',
+/// ).open(context);
+/// ```
+class SmartBadgeDialog extends SmartFeedbackDialog {
+  /// Creates a dialog.
+  const SmartBadgeDialog({
+    super.key,
+    this.tone = SmartTone.warning,
+    this.badgeColor,
+    this.confirmKind = SmartActionKind.success,
+    this.cancelKind = SmartActionKind.danger,
+    super.icon,
+    super.title,
+    super.message,
+    super.content,
+    super.confirmText,
+    super.cancelText,
+    super.onConfirm,
+  });
+
+  /// The meaning, which decides the colour, icon and general title.
+  final SmartTone tone;
+
+  /// Colour of the badge, if it should not follow [tone].
+  final Color? badgeColor;
+
+  /// Look of the confirm button.
+  final SmartActionKind confirmKind;
+
+  /// Look of the cancel button.
+  final SmartActionKind cancelKind;
+
+  @override
+  Widget buildIcon(BuildContext context) => Icon(switch (tone) {
+    SmartTone.neutral => Icons.notifications_rounded,
+    SmartTone.info => Icons.info_rounded,
+    SmartTone.success => Icons.check_rounded,
+    SmartTone.warning => Icons.priority_high_rounded,
+    SmartTone.error => Icons.close_rounded,
+  });
+
+  @override
+  String defaultTitle(SmartDialogLocalizations texts) => switch (tone) {
+    SmartTone.neutral || SmartTone.info => texts.info,
+    SmartTone.success => texts.success,
+    SmartTone.warning => texts.warning,
+    SmartTone.error => texts.error,
+  };
+
+  @override
+  bool get isAlert => tone == SmartTone.warning || tone == SmartTone.error;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = SmartDialogLocalizations.of(context);
+    final theme = SmartPopupTheme.raw(context);
+    return SmartPopupScope(
+      theme: theme.copyWith(
+        radius: SmartRadiusTokens(
+          sm: theme.radius.sm,
+          md: theme.radius.md,
+          lg: theme.radius.lg,
+          popup: theme.radius.popup,
+          button: 100,
+        ),
+      ),
+      style: SmartPopupScope.maybeOf(context)?.style,
+      child: SmartDialogFrame<bool>(
+        badge: ExcludeSemantics(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              // Brighter than the theme, whose colours suit text. The badge is
+              // decoration: the title says the same.
+              color:
+                  badgeColor ??
+                  switch (tone) {
+                    SmartTone.neutral => Theme.of(context).colorScheme.primary,
+                    SmartTone.info => const Color(0xFF3B82F6),
+                    SmartTone.success => const Color(0xFF22C55E),
+                    SmartTone.warning => const Color(0xFFFBAF1C),
+                    SmartTone.error => const Color(0xFFEF4444),
+                  },
+              shape: BoxShape.circle,
+            ),
+            child: IconTheme.merge(
+              data: IconThemeData(
+                color: tone == SmartTone.neutral && badgeColor == null
+                    ? Theme.of(context).colorScheme.onPrimary
+                    : Colors.white,
+                size: 48,
+              ),
+              child: Center(child: icon ?? buildIcon(context)),
+            ),
+          ),
+        ),
+        title: title ?? defaultTitle(texts),
+        message: message,
+        isAlert: isAlert,
+        actions: [
+          if (cancelText != null)
+            SmartPopupAction(
+              label: cancelText!,
+              kind: cancelKind,
+              value: false,
+            ),
+          SmartPopupAction(
+            label: confirmText ?? texts.ok,
+            kind: confirmKind,
+            value: true,
+            onPressed: onConfirm,
+          ),
+        ],
+        child: content,
+      ),
+    );
+  }
 }
 
 /// Shows that something is running. The app closes it.

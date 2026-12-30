@@ -260,6 +260,34 @@ final List<Demo> dialogDemos = [
     ].join('\n'),
   ),
   Demo(
+    name: 'SmartBadgeDialog',
+    about: 'A bright badge on the top edge, with round, coloured buttons.',
+    group: 'Feedback',
+    flags: const {'Success': false, 'Cancel button': true},
+    build: (flags) => SmartBadgeDialog(
+      tone: flags['Success'] ? SmartTone.success : SmartTone.warning,
+      title: flags['Success'] ? 'All set' : 'Leave without saving?',
+      message: flags['Success']
+          ? 'Your profile is up to date.'
+          : 'Your changes will be lost.',
+      cancelText: flags['Cancel button'] ? 'Cancel' : null,
+    ),
+    code: (flags) => [
+      r'const SmartBadgeDialog(',
+      if (flags['Success']) r'  tone: SmartTone.success,',
+      if (flags['Success'])
+        r'''  title: 'All set','''
+      else
+        r'''  title: 'Leave without saving?',''',
+      if (flags['Success'])
+        r'''  message: 'Your profile is up to date.','''
+      else
+        r'''  message: 'Your changes will be lost.',''',
+      if (flags['Cancel button']) r'''  cancelText: 'Cancel',''',
+      r')',
+    ].join('\n'),
+  ),
+  Demo(
     name: 'SmartLoadingDialog',
     about: 'Blocks the app while something short happens.',
     group: 'Feedback',

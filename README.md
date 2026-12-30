@@ -20,7 +20,7 @@ Every image is rendered from the real widgets.
 
 ## Features
 
-- **38 dialogs and 24 bottom sheets**: alerts, confirmation, input, progress,
+- **39 dialogs and 24 bottom sheets**: alerts, confirmation, input, progress,
   selection, search, filters, and everything from a product to order tracking.
 - **Nine styles**: adaptive, Material 3, Material 3 Expressive, Liquid Glass,
   glassmorphism, minimal, premium dark, floating and edge-to-edge. Or your own.
@@ -136,8 +136,28 @@ is Liquid Glass on iOS and macOS and Material 3 elsewhere.
 
 ### Dialogs
 
-All 38, in the Liquid Glass style. Select a name for its code.
+All 39, in the Liquid Glass style. Select a name for its code.
 Payments in the pictures are mocked.
+
+#### Badge dialogs
+
+A bright badge on the top edge and round, coloured buttons. It has five tones and
+works in every style; these pictures use `SmartPopupStyle.minimal`.
+
+| | | | |
+| :---: | :---: | :---: | :---: |
+| <img src="screenshots/badge/warning.png" width="190" alt="Warning badge dialog"> | <img src="screenshots/badge/error.png" width="190" alt="Error badge dialog"> | <img src="screenshots/badge/success.png" width="190" alt="Success badge dialog"> | <img src="screenshots/badge/info.png" width="190" alt="Information badge dialog"> |
+| `SmartTone.warning` | `SmartTone.error` | `SmartTone.success` | `SmartTone.info` |
+
+```dart
+final confirmed = await SmartDialog.badge(
+  context,
+  tone: SmartTone.warning,
+  title: 'Warning',
+  message: 'Dialog description here',
+  cancelText: 'Cancel',
+);
+```
 
 <!-- dialogs: written by example/tool/galleries_test.dart -->
 
@@ -156,8 +176,8 @@ Payments in the pictures are mocked.
 | :---: | :---: | :---: | :---: |
 | <img src="screenshots/dialogs/SmartSuccessDialog.png" width="190" alt="SmartSuccessDialog"> | <img src="screenshots/dialogs/SmartErrorDialog.png" width="190" alt="SmartErrorDialog"> | <img src="screenshots/dialogs/SmartWarningDialog.png" width="190" alt="SmartWarningDialog"> | <img src="screenshots/dialogs/SmartInfoDialog.png" width="190" alt="SmartInfoDialog"> |
 | <sub>[`SmartSuccessDialog`](docs/dialogs.md#smartsuccessdialog)</sub> | <sub>[`SmartErrorDialog`](docs/dialogs.md#smarterrordialog)</sub> | <sub>[`SmartWarningDialog`](docs/dialogs.md#smartwarningdialog)</sub> | <sub>[`SmartInfoDialog`](docs/dialogs.md#smartinfodialog)</sub> |
-| <img src="screenshots/dialogs/SmartLoadingDialog.png" width="190" alt="SmartLoadingDialog"> | <img src="screenshots/dialogs/SmartProgressDialog.png" width="190" alt="SmartProgressDialog"> | | |
-| <sub>[`SmartLoadingDialog`](docs/dialogs.md#smartloadingdialog)</sub> | <sub>[`SmartProgressDialog`](docs/dialogs.md#smartprogressdialog)</sub> | | |
+| <img src="screenshots/dialogs/SmartBadgeDialog.png" width="190" alt="SmartBadgeDialog"> | <img src="screenshots/dialogs/SmartLoadingDialog.png" width="190" alt="SmartLoadingDialog"> | <img src="screenshots/dialogs/SmartProgressDialog.png" width="190" alt="SmartProgressDialog"> | |
+| <sub>[`SmartBadgeDialog`](docs/dialogs.md#smartbadgedialog)</sub> | <sub>[`SmartLoadingDialog`](docs/dialogs.md#smartloadingdialog)</sub> | <sub>[`SmartProgressDialog`](docs/dialogs.md#smartprogressdialog)</sub> | |
 
 #### Data
 

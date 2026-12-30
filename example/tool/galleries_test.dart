@@ -42,7 +42,7 @@ such as `product` and `save`, which is in `example/lib/data`. Payments in the
 pictures are mocked.
 
 `SmartDialog` has functions for the common ones: `show`, `confirm`, `success`,
-`error`, `warning`, `info`, `input`, `loading`, `whileLoading`, `progress`,
+`error`, `warning`, `info`, `badge`, `input`, `loading`, `whileLoading`, `progress`,
 `custom`, `fullscreen`, `showData`, `async`, `stream`, `listenable` and
 `paymentResult`.
 

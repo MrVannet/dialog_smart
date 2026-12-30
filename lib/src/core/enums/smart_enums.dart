@@ -43,6 +43,9 @@ enum SmartActionKind {
   /// Filled with the error colour, for destructive actions.
   danger,
 
+  /// Filled with the success colour, for positive actions.
+  success,
+
   /// A translucent glass button.
   glass,
 }

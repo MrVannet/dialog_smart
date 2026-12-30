@@ -93,6 +93,7 @@ In an editor, the same text appears when you hover over a name.
 | `SmartErrorDialog` | Reports an error. |
 | `SmartWarningDialog` | Warns about something. |
 | `SmartInfoDialog` | Informs about something. |
+| `SmartBadgeDialog` | A message with a bright badge on its top edge and round, coloured buttons. |
 | `SmartLoadingDialog` | Shows that something is running. |
 | `SmartProgressDialog` | Shows how far something is. |
 | `SmartDialogFrame` | The standard layout of a dialog: icon, title, message, content, actions. |

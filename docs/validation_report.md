@@ -7,16 +7,17 @@ Xcode 27.2 on an Apple silicon Mac (M4).
 | --- | --- |
 | `dart format .` | No changes needed |
 | `flutter analyze`, package and example | No issues |
-| `flutter test`, package | 832 passed: 123 unit and widget, 682 matrix, 27 golden |
-| `flutter test`, example | 216 passed |
-| Line coverage of the package | 93.7% (4496 of 4800 lines), golden tests included |
-| Dart code in the README and guides | 44 blocks compile |
-| Code shown in the galleries | 120 variants compile |
+| `flutter test`, package | 850 passed: 128 unit and widget, 693 matrix, 29 golden |
+| `flutter test`, example | 218 passed |
+| Line coverage of the package | 93.9% (4582 of 4881 lines), golden tests included |
+| Dart code in the README and guides | 45 blocks compile |
+| Code shown in the galleries | 122 variants compile |
 | BLoC, Firestore and Supabase examples | Compile against the current packages. Not run: no backend |
 | `flutter pub publish --dry-run` | 0 warnings |
 
 The matrix tests open every dialog and sheet in many window sizes, styles,
-languages and text sizes, and check contrast, labels and target sizes.
+languages and text sizes, and check contrast, labels and target sizes. The contrast
+of the drawn text is only measured on macOS.
 
 ## Platforms
 
@@ -29,7 +30,7 @@ dragging a sheet away, and changing style, brightness and language.
 | iOS | Simulator, debug | 3 of 3 journeys passed on an iPad mini simulator (iOS 27.0). Not run on an iPhone: the iPhone 17 simulator did not get past its start screen |
 | Web | Release | The home screen loads in headless Chrome. Journeys not run |
 | macOS | Debug and profile | 3 of 3 journeys passed |
-| Windows, Linux | Not built: needs those systems | Not run |
+| Windows, Linux | Release, on GitHub Actions | Not run |
 
 ## Performance
 
@@ -54,6 +55,7 @@ costs more.
 
 - Physical devices, apart from starting the app on one phone, and performance on
   phones.
+- The app on Windows and Linux, where it was only built.
 - Memory use. Tests only check that controllers, streams and subscriptions are
   released.
 - Manual use with VoiceOver, TalkBack or other assistive technology. The automated

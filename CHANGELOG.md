@@ -2,7 +2,7 @@
 
 First release.
 
-- 38 dialogs, 24 bottom sheets, and widgets for products, carts, checkout and
+- 39 dialogs, 24 bottom sheets, and widgets for products, carts, checkout and
   orders.
 - Nine styles, among them Material 3 and Liquid Glass, and custom styles.
 - Content from objects, futures, streams and listenables, with loading, empty,

@@ -78,6 +78,18 @@ void main() {
   golden('sheet_variant', 'SmartProductVariantSheet');
   golden('sheet_floating', 'SmartActionSheet', style: SmartPopupStyle.floating);
   golden('sheet_filter', 'SmartFilterSheet');
+  golden(
+    'badge_dialog',
+    'SmartBadgeDialog',
+    style: SmartPopupStyle.minimal,
+    size: const Size(390, 420),
+  );
+  golden(
+    'badge_dialog_dark',
+    'SmartBadgeDialog',
+    style: SmartPopupStyle.premiumDark,
+    size: const Size(390, 420),
+  );
   golden('product_dialog', 'SmartProductDialog');
   golden('checkout_dialog', 'SmartCheckoutDialog');
   golden('payment_success', 'SmartPaymentSuccessDialog');
