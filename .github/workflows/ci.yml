@@ -59,7 +59,8 @@ jobs:
           path: coverage/lcov.info
 
   golden:
-    # The reference images were rendered on macOS.
+    # The reference images were rendered on macOS, and the contrast checks only
+    # measure small text correctly there.
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
@@ -68,6 +69,7 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter test --tags golden
+      - run: flutter test test/matrix/accessibility_light_test.dart test/matrix/accessibility_dark_test.dart
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

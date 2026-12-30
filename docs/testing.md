@@ -16,7 +16,8 @@ flutter test test/golden --update-goldens
 | `example/integration_test` | Buying a product, on a device |
 
 The golden images were made on macOS. Text is drawn slightly differently elsewhere,
-so small differences on edges are ignored.
+so small differences on edges are ignored. The contrast checks of `test/matrix` run
+only on macOS for the same reason.
 
 Tools in `example/tool`:
 

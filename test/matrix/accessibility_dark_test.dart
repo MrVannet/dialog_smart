@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -18,7 +20,11 @@ void main() {
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       // The check compares the two most common colours, which fails on the
       // gradient of glass. See the glass contrast test instead.
-      if (!name.contains('Glass')) {
+      //
+      // On Linux, small text has so few solid pixels that a blended edge colour
+      // counts as the text colour. CI runs these files on macOS too. The colours
+      // themselves are checked on every system in theme_localization_test.dart.
+      if (!name.contains('Glass') && Platform.isMacOS) {
         await expectLater(tester, meetsGuideline(textContrastGuideline));
       }
       await tester.pumpWidget(const SizedBox());
