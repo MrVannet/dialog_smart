@@ -113,31 +113,8 @@ if (selection != null) {
 
 ## Gallery
 
-[Styles](#styles) · [Dialogs](#dialogs) · [Bottom sheets](#bottom-sheets) ·
+[Dialogs](#dialogs) · [Bottom sheets](#bottom-sheets) · [Styles](#styles) ·
 [More](#dark-mode-khmer-and-desktops)
-
-### Styles
-
-One line changes the look of everything:
-`SmartPopupTheme(style: SmartPopupStyle.liquidGlass)`. `SmartPopupStyle.ios` is the
-default. The tenth style, `adaptive`, is Liquid Glass on iOS and macOS and Material 3 elsewhere.
-
-<!-- styles: written by example/tool/galleries_test.dart -->
-
-| | | | |
-| :---: | :---: | :---: | :---: |
-| <img src="screenshots/styles/ios_dialog.png" width="190" alt="iOS dialog"> | <img src="screenshots/styles/ios_sheet.png" width="190" alt="iOS sheet"> | <img src="screenshots/styles/liquidGlass_dialog.png" width="190" alt="Liquid Glass dialog"> | <img src="screenshots/styles/liquidGlass_sheet.png" width="190" alt="Liquid Glass sheet"> |
-| iOS dialog | iOS sheet | Liquid Glass dialog | Liquid Glass sheet |
-| <img src="screenshots/styles/glassmorphism_dialog.png" width="190" alt="Glassmorphism dialog"> | <img src="screenshots/styles/glassmorphism_sheet.png" width="190" alt="Glassmorphism sheet"> | <img src="screenshots/styles/premiumDark_dialog.png" width="190" alt="Premium dark dialog"> | <img src="screenshots/styles/premiumDark_sheet.png" width="190" alt="Premium dark sheet"> |
-| Glassmorphism dialog | Glassmorphism sheet | Premium dark dialog | Premium dark sheet |
-| <img src="screenshots/styles/floating_dialog.png" width="190" alt="Floating dialog"> | <img src="screenshots/styles/floating_sheet.png" width="190" alt="Floating sheet"> | <img src="screenshots/styles/material3_dialog.png" width="190" alt="Material 3 dialog"> | <img src="screenshots/styles/material3_sheet.png" width="190" alt="Material 3 sheet"> |
-| Floating dialog | Floating sheet | Material 3 dialog | Material 3 sheet |
-| <img src="screenshots/styles/material3Expressive_dialog.png" width="190" alt="Material 3 Expressive dialog"> | <img src="screenshots/styles/material3Expressive_sheet.png" width="190" alt="Material 3 Expressive sheet"> | <img src="screenshots/styles/minimal_dialog.png" width="190" alt="Minimal dialog"> | <img src="screenshots/styles/minimal_sheet.png" width="190" alt="Minimal sheet"> |
-| Material 3 Expressive dialog | Material 3 Expressive sheet | Minimal dialog | Minimal sheet |
-| <img src="screenshots/styles/edgeToEdge_dialog.png" width="190" alt="Edge-to-edge dialog"> | <img src="screenshots/styles/edgeToEdge_sheet.png" width="190" alt="Edge-to-edge sheet"> | | |
-| Edge-to-edge dialog | Edge-to-edge sheet | | |
-
-<!-- end of styles -->
 
 ### Dialogs
 
@@ -334,6 +311,29 @@ All 24, in the iOS style. Select a name for its code.
 | <sub>[`SmartDataSheet`](docs/bottom_sheets.md#smartdatasheet)</sub> | | | |
 
 <!-- end of sheets -->
+
+### Styles
+
+One line changes the look of everything:
+`SmartPopupTheme(style: SmartPopupStyle.liquidGlass)`. `SmartPopupStyle.ios` is the
+default. The tenth style, `adaptive`, is Liquid Glass on iOS and macOS and Material 3 elsewhere.
+
+<!-- styles: written by example/tool/galleries_test.dart -->
+
+| | | | |
+| :---: | :---: | :---: | :---: |
+| <img src="screenshots/styles/ios_dialog.png" width="190" alt="iOS dialog"> | <img src="screenshots/styles/ios_sheet.png" width="190" alt="iOS sheet"> | <img src="screenshots/styles/liquidGlass_dialog.png" width="190" alt="Liquid Glass dialog"> | <img src="screenshots/styles/liquidGlass_sheet.png" width="190" alt="Liquid Glass sheet"> |
+| iOS dialog | iOS sheet | Liquid Glass dialog | Liquid Glass sheet |
+| <img src="screenshots/styles/glassmorphism_dialog.png" width="190" alt="Glassmorphism dialog"> | <img src="screenshots/styles/glassmorphism_sheet.png" width="190" alt="Glassmorphism sheet"> | <img src="screenshots/styles/premiumDark_dialog.png" width="190" alt="Premium dark dialog"> | <img src="screenshots/styles/premiumDark_sheet.png" width="190" alt="Premium dark sheet"> |
+| Glassmorphism dialog | Glassmorphism sheet | Premium dark dialog | Premium dark sheet |
+| <img src="screenshots/styles/floating_dialog.png" width="190" alt="Floating dialog"> | <img src="screenshots/styles/floating_sheet.png" width="190" alt="Floating sheet"> | <img src="screenshots/styles/material3_dialog.png" width="190" alt="Material 3 dialog"> | <img src="screenshots/styles/material3_sheet.png" width="190" alt="Material 3 sheet"> |
+| Floating dialog | Floating sheet | Material 3 dialog | Material 3 sheet |
+| <img src="screenshots/styles/material3Expressive_dialog.png" width="190" alt="Material 3 Expressive dialog"> | <img src="screenshots/styles/material3Expressive_sheet.png" width="190" alt="Material 3 Expressive sheet"> | <img src="screenshots/styles/minimal_dialog.png" width="190" alt="Minimal dialog"> | <img src="screenshots/styles/minimal_sheet.png" width="190" alt="Minimal sheet"> |
+| Material 3 Expressive dialog | Material 3 Expressive sheet | Minimal dialog | Minimal sheet |
+| <img src="screenshots/styles/edgeToEdge_dialog.png" width="190" alt="Edge-to-edge dialog"> | <img src="screenshots/styles/edgeToEdge_sheet.png" width="190" alt="Edge-to-edge sheet"> | | |
+| Edge-to-edge dialog | Edge-to-edge sheet | | |
+
+<!-- end of styles -->
 
 ### Dark mode, Khmer and desktops
 
