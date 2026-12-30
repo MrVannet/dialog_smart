@@ -1,0 +1,74 @@
+import 'dart:async';
+
+import 'package:dialog_smart/dialog_smart.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart' hide Page;
+
+class Product {
+  const Product();
+  String get id => '1';
+  String get name => 'Lamp';
+  num get price => 59;
+  num? get originalPrice => null;
+  int? get stock => 3;
+  String get imageUrl => '';
+}
+
+class Repository {
+  const Repository();
+  Future<Product> getProduct(String id) async => const Product();
+  Future<List<Product>> getProducts() async => const [];
+  Future<List<Product>> getPage(int page, {String query = ''}) async => const [];
+  Future<List<Product>> search(String query) async => const [];
+  Stream<Product> watchProduct(String id) => const Stream.empty();
+  Future<void> save() async {}
+  Future<void> addToCart(String? variant, int quantity) async {}
+  Future<bool> isValid(String code) async => true;
+  Future<SmartPaymentResult> pay(String order) async =>
+      const SmartPaymentPending();
+}
+
+class Cart {
+  const Cart();
+  void add(String? variant, int quantity) {}
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+  @override
+  Widget build(BuildContext context) => const SizedBox();
+}
+
+class MyApp extends HomePage {
+  const MyApp({super.key});
+}
+
+class ProductDetailsWidget extends StatelessWidget {
+  const ProductDetailsWidget({super.key, required this.product});
+  final Product product;
+  @override
+  Widget build(BuildContext context) => const SizedBox();
+}
+
+class ProductListWidget extends StatelessWidget {
+  const ProductListWidget({super.key, required this.products});
+  final List<Product> products;
+  @override
+  Widget build(BuildContext context) => const SizedBox();
+}
+
+const repository = Repository();
+const product = Product();
+const products = [product];
+const cart = Cart();
+const productId = '1';
+const orderId = '1';
+const addresses = <SmartAddress>[];
+const methods = <SmartPaymentMethod>[];
+final counter = ValueNotifier(0);
+final checkoutData = ValueNotifier(
+  const SmartCheckoutData(cart: SmartCartData()),
+);
+SmartProductData toView(Product product) =>
+    const SmartProductData(id: '', name: '', price: 0);

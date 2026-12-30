@@ -1,0 +1,525 @@
+import 'dart:async';
+
+import 'package:dialog_smart/dialog_smart.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers.dart';
+
+void main() {
+  testWidgets('returns typed results', (tester) async {
+    final context = await pumpHost(tester);
+    final result = SmartDialog.show<int>(
+      context,
+      title: 'Pick',
+      actions: const [
+        SmartPopupAction(label: 'One', value: 1),
+        SmartPopupAction(label: 'Two', value: 2),
+      ],
+    );
+    await settle(tester);
+    await tester.tap(find.text('Two'));
+    await settle(tester);
+    expect(await result, 2);
+    expect(find.text('Pick'), findsNothing);
+  });
+
+  testWidgets('confirm is false when dismissed', (tester) async {
+    final context = await pumpHost(tester);
+    final result = SmartDialog.confirm(context, title: 'Sure?');
+    await settle(tester);
+    await tester.tapAt(const Offset(5, 5));
+    await settle(tester);
+    expect(await result, isFalse);
+  });
+
+  testWidgets('Escape closes, unless it is not dismissible', (tester) async {
+    final context = await pumpHost(tester);
+    unawaited(SmartDialog.info(context, title: 'First'));
+    await settle(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await settle(tester);
+    expect(find.text('First'), findsNothing);
+
+    unawaited(
+      SmartDialog.show<void>(
+        context,
+        title: 'Second',
+        barrierDismissible: false,
+      ),
+    );
+    await settle(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.tapAt(const Offset(5, 5));
+    await settle(tester);
+    expect(find.text('Second'), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await settle(tester);
+  });
+
+  testWidgets('keeps the focus inside and gives it back', (tester) async {
+    final opener = FocusNode();
+    addTearDown(opener.dispose);
+    final context = await pumpHost(
+      tester,
+      child: TextButton(
+        focusNode: opener,
+        onPressed: () {},
+        child: const Text('Open'),
+      ),
+    );
+    opener.requestFocus();
+    await tester.pump();
+    unawaited(SmartDialog.confirm(context, title: 'Sure?'));
+    await settle(tester);
+    expect(opener.hasPrimaryFocus, isFalse);
+    for (var i = 0; i < 5; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(opener.hasPrimaryFocus, isFalse);
+    }
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await settle(tester);
+    expect(find.text('Sure?'), findsNothing);
+    expect(opener.hasPrimaryFocus, isTrue);
+  });
+
+  testWidgets('an id prevents duplicates', (tester) async {
+    final context = await pumpHost(tester);
+    const options = SmartDialogOptions(id: 'login');
+    final first = SmartDialog.info(context, title: 'Login', options: options);
+    expect(
+      await SmartDialog.info(context, title: 'Login', options: options),
+      isNull,
+    );
+    await settle(tester);
+    expect(find.text('Login'), findsOneWidget);
+    expect(SmartPopup.isShowing(context, 'login'), isTrue);
+    SmartPopup.dismiss(context, 'login', result: true);
+    expect(await first, isTrue);
+    expect(SmartPopup.isShowing(context, 'login'), isFalse);
+    await settle(tester);
+    unawaited(SmartDialog.info(context, title: 'Login', options: options));
+    await settle(tester);
+    expect(find.text('Login'), findsOneWidget);
+  });
+
+  testWidgets('a second tap does not close the page below', (tester) async {
+    final context = await pumpHost(tester, child: const Text('Page'));
+    unawaited(SmartDialog.info(context, title: 'Hi'));
+    await settle(tester);
+    await tester.tap(find.text('OK'));
+    await tester.pump(const Duration(milliseconds: 20));
+    await tester.tap(find.text('OK'), warnIfMissed: false);
+    await settle(tester);
+    expect(find.text('Page'), findsOneWidget);
+  });
+
+  testWidgets('loading closes even below another dialog', (tester) async {
+    final context = await pumpHost(tester);
+    final loading = SmartDialog.loading(context, message: 'Saving');
+    await settle(tester);
+    unawaited(SmartDialog.info(context, title: 'On top'));
+    await settle(tester);
+    loading.close();
+    loading.close();
+    await settle(tester);
+    expect(find.text('Saving'), findsNothing);
+    expect(find.text('On top'), findsOneWidget);
+    expect(loading.isShowing, isFalse);
+    await loading.closed;
+  });
+
+  testWidgets('whileLoading returns the result and passes errors on', (
+    tester,
+  ) async {
+    final context = await pumpHost(tester);
+    final answer = Completer<int>();
+    final result = SmartDialog.whileLoading(context, () => answer.future);
+    await settle(tester);
+    expect(find.text('Loading'), findsOneWidget);
+    answer.complete(4);
+    expect(await result, 4);
+    await settle(tester);
+    expect(find.text('Loading'), findsNothing);
+
+    await expectLater(
+      SmartDialog.whileLoading<int>(context, () async => throw 'broken'),
+      throwsA('broken'),
+    );
+    await settle(tester);
+    expect(find.text('Loading'), findsNothing);
+  });
+
+  group('asynchronous actions', () {
+    testWidgets('run once and block dismissal', (tester) async {
+      final context = await pumpHost(tester);
+      final answer = Completer<bool>();
+      var calls = 0;
+      final result = SmartDialog.confirm(
+        context,
+        title: 'Pay?',
+        onConfirm: () {
+          calls++;
+          return answer.future;
+        },
+      );
+      await settle(tester);
+      await tester.tap(find.text('Confirm'));
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      await tester.tap(find.text('Confirm'));
+      await tester.tap(find.text('Cancel'));
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('Pay?'), findsOneWidget);
+      answer.complete(true);
+      await settle(tester);
+      expect(await result, isTrue);
+      expect(calls, 1);
+    });
+
+    testWidgets('keep the dialog open on false or an error', (tester) async {
+      final context = await pumpHost(tester);
+      var attempt = 0;
+      final result = SmartDialog.confirm(
+        context,
+        title: 'Send?',
+        onConfirm: () async => switch (attempt++) {
+          0 => false,
+          1 => throw 'offline',
+          _ => true,
+        },
+      );
+      await settle(tester);
+      await tester.tap(find.text('Confirm'));
+      await settle(tester);
+      expect(find.text('Send?'), findsOneWidget);
+      await tester.tap(find.text('Confirm'));
+      await settle(tester);
+      expect(find.text('Something went wrong'), findsOneWidget);
+      await tester.tap(find.text('Confirm'));
+      await settle(tester);
+      expect(await result, isTrue);
+    });
+
+    testWidgets('survive removal while running', (tester) async {
+      final context = await pumpHost(tester);
+      final answer = Completer<bool>();
+      unawaited(
+        SmartDialog.confirm(
+          context,
+          title: 'Go?',
+          onConfirm: () => answer.future,
+        ),
+      );
+      await settle(tester);
+      await tester.tap(find.text('Confirm'));
+      await tester.pumpWidget(const SizedBox());
+      answer.complete(true);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  testWidgets('input validates before it returns', (tester) async {
+    final context = await pumpHost(tester);
+    final result = SmartDialog.input(
+      context,
+      title: 'Name',
+      validator: (value) => value.isEmpty ? 'Needed' : null,
+    );
+    await settle(tester);
+    await tester.tap(find.text('Submit'));
+    await tester.pump();
+    expect(find.text('Needed'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Dara');
+    await tester.tap(find.text('Submit'));
+    await settle(tester);
+    expect(await result, 'Dara');
+  });
+
+  testWidgets('embedded dialogs report instead of popping', (tester) async {
+    Object? closed;
+    await pumpHost(
+      tester,
+      child: Center(
+        child: SmartPopupHost(
+          onClose: (result) => closed = result,
+          child: const SmartConfirmDialog(title: 'Embedded'),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Confirm'));
+    await settle(tester);
+    expect(closed, isTrue);
+    expect(find.text('Embedded'), findsOneWidget);
+  });
+
+  group('data', () {
+    testWidgets('async shows loading, an error, a retry and data', (
+      tester,
+    ) async {
+      final context = await pumpHost(tester);
+      var calls = 0;
+      unawaited(
+        SmartDialog.async<String>(
+          context,
+          fetch: () async {
+            await Future<void>.delayed(const Duration(seconds: 2));
+            if (calls++ == 0) throw 'offline';
+            return 'Lamp';
+          },
+          builder: (context, data) => Text(data),
+          errorBuilder: (context, error, retry) =>
+              SmartErrorState(message: 'Unable to load', onRetry: retry),
+        ),
+      );
+      await settle(tester);
+      expect(find.byType(SmartSkeleton), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('Unable to load'), findsOneWidget);
+      await tester.tap(find.text('Try again'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      expect(find.text('Lamp'), findsOneWidget);
+      expect(calls, 2);
+    });
+
+    testWidgets('closing while loading is safe', (tester) async {
+      final context = await pumpHost(tester);
+      final answer = Completer<String>();
+      unawaited(
+        SmartDialog.async<String>(
+          context,
+          fetch: () => answer.future,
+          builder: (context, data) => Text(data),
+        ),
+      );
+      await settle(tester);
+      await tester.tapAt(const Offset(5, 5));
+      await settle(tester);
+      answer.complete('late');
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(find.text('late'), findsNothing);
+    });
+
+    testWidgets('stream updates and stops when closed', (tester) async {
+      final context = await pumpHost(tester);
+      final prices = StreamController<int>();
+      unawaited(
+        SmartDialog.stream<int>(
+          context,
+          stream: prices.stream,
+          builder: (context, price) => Text('Price $price'),
+        ),
+      );
+      await settle(tester);
+      prices.add(10);
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Price 10'), findsOneWidget);
+      prices.addError('lost');
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(SmartErrorState), findsOneWidget);
+      expect(find.text('Try again'), findsNothing);
+      await tester.tapAt(const Offset(5, 5));
+      await settle(tester);
+      expect(prices.hasListener, isFalse);
+      unawaited(prices.close());
+    });
+
+    testWidgets('listenable rebuilds', (tester) async {
+      final context = await pumpHost(tester);
+      final count = ValueNotifier(1);
+      addTearDown(count.dispose);
+      unawaited(
+        SmartDialog.listenable<ValueNotifier<int>>(
+          context,
+          listenable: count,
+          builder: (context, value) => Text('Count ${value.value}'),
+        ),
+      );
+      await settle(tester);
+      count.value = 2;
+      await tester.pump();
+      expect(find.text('Count 2'), findsOneWidget);
+    });
+
+    testWidgets('a refresh keeps the scroll position', (tester) async {
+      final controller = SmartDataController<List<int>>(
+        fetch: () async => List.generate(50, (i) => i),
+      );
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        testApp(
+          SmartDataBuilder<List<int>>(
+            controller: controller,
+            builder: (context, items) => ListView(
+              children: [for (final i in items) ListTile(title: Text('$i'))],
+            ),
+          ),
+        ),
+      );
+      await controller.load();
+      await tester.pump();
+      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.pump();
+      final refresh = controller.refresh();
+      await tester.pump();
+      await refresh;
+      await tester.pump();
+      expect(find.text('0'), findsNothing);
+    });
+  });
+
+  group('payment results', () {
+    testWidgets('success only for a confirmation', (tester) async {
+      final context = await pumpHost(tester);
+      unawaited(
+        SmartDialog.paymentResult(context, const SmartPaymentPending()),
+      );
+      await settle(tester);
+      expect(find.text('Payment pending'), findsOneWidget);
+      expect(find.byType(SmartPaymentSuccessDialog), findsNothing);
+      await tester.tap(find.text('OK'));
+      await settle(tester);
+
+      final declined = SmartDialog.paymentResult(
+        context,
+        const SmartPaymentDeclined(message: 'No funds'),
+      );
+      await settle(tester);
+      expect(find.text('No funds'), findsOneWidget);
+      await tester.tap(find.text('Try again'));
+      await settle(tester);
+      expect(await declined, SmartPaymentNextStep.retry);
+
+      unawaited(
+        SmartDialog.paymentResult(
+          context,
+          const SmartPaymentConfirmed(reference: 'R1', amount: 5),
+        ),
+      );
+      await settle(tester);
+      expect(find.byType(SmartPaymentSuccessDialog), findsOneWidget);
+    });
+  });
+
+  testWidgets('every style and animation opens and closes', (tester) async {
+    final context = await pumpHost(tester);
+    final custom = SmartPopupStyle.custom(
+      'custom',
+      surface: (context, theme) =>
+          const SmartSurfaceSpec(color: Color(0xFF223344)),
+      brightness: Brightness.dark,
+    );
+    for (final style in [...SmartPopupStyle.values, custom]) {
+      for (final animation in [
+        ...SmartAnimation.presets.values,
+        SmartAnimation.fromWidget(context),
+      ]) {
+        unawaited(
+          SmartDialog.info(
+            context,
+            title: 'Hello',
+            style: style,
+            animation: animation,
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 90));
+        await tester.pump(const Duration(milliseconds: 700));
+        expect(find.text('Hello'), findsOneWidget);
+        await tester.tap(find.text('OK'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 700));
+        expect(find.text('Hello'), findsNothing, reason: '$style');
+      }
+    }
+  });
+
+  testWidgets('premium dark is dark in light mode', (tester) async {
+    final context = await pumpHost(tester);
+    late Brightness inside;
+    unawaited(
+      SmartDialog.custom<void>(
+        context,
+        style: SmartPopupStyle.premiumDark,
+        builder: (context) {
+          inside = Theme.of(context).brightness;
+          return const Text('x');
+        },
+      ),
+    );
+    await settle(tester);
+    expect(inside, Brightness.dark);
+  });
+
+  testWidgets('reduced motion does not move the dialog', (tester) async {
+    final context = await pumpHost(tester, reduceMotion: true);
+    unawaited(
+      SmartDialog.info(
+        context,
+        title: 'Still',
+        animation: SmartAnimation.bounce,
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 30));
+    final early = tester.getRect(find.text('Still'));
+    await settle(tester);
+    expect(tester.getRect(find.text('Still')), early);
+  });
+
+  group('glass', () {
+    Finder blur() => find.descendant(
+      of: find.byType(SmartGlass),
+      matching: find.byWidgetPredicate((w) => w is BackdropFilter && w.enabled),
+    );
+
+    Future<void> open(
+      WidgetTester tester, {
+      SmartGlassTheme glass = const SmartGlassTheme(),
+      bool highContrast = false,
+    }) async {
+      final context = await pumpHost(
+        tester,
+        highContrast: highContrast,
+        theme: SmartPopupTheme(
+          style: SmartPopupStyle.liquidGlass,
+          glass: glass,
+        ),
+      );
+      unawaited(
+        SmartDialog.custom<void>(
+          context,
+          builder: (_) => const SmartGlass(child: Text('nested')),
+        ),
+      );
+      await settle(tester);
+    }
+
+    testWidgets('blurs once, even when nested', (tester) async {
+      await open(tester);
+      expect(blur(), findsOneWidget);
+    });
+
+    testWidgets('turns opaque when asked to', (tester) async {
+      await open(
+        tester,
+        glass: const SmartGlassTheme(reduceTransparency: true),
+      );
+      expect(blur(), findsNothing);
+    });
+
+    testWidgets('turns opaque with high contrast', (tester) async {
+      await open(tester, highContrast: true);
+      expect(blur(), findsNothing);
+    });
+  });
+}
