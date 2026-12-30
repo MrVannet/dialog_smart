@@ -302,18 +302,6 @@ Map<String, SmartDialogWidget<Object?>> allDialogs() => {
     title: 'Allow notifications',
     reasons: ['Order updates', 'Price drops'],
   ),
-  'SmartCustomDialog': SmartCustomDialog<void>(
-    title: 'Custom',
-    builder: (_) => const Text('Content'),
-  ),
-  'SmartFullscreenDialog': SmartFullscreenDialog<void>(
-    title: 'Fullscreen',
-    builder: (_) => const Text('Content'),
-  ),
-  'SmartGlassDialog': SmartGlassDialog<void>(
-    title: 'Glass',
-    builder: (_) => const Text('Content'),
-  ),
   'SmartInputDialog': const SmartInputDialog(title: 'Name', label: 'Name'),
   'SmartProductDialog': SmartProductDialog(
     product: product,
@@ -412,10 +400,6 @@ Map<String, SmartDialogWidget<Object?>> allDialogs() => {
   'SmartReviewDialog': const SmartReviewDialog(productName: 'Lamp'),
   'SmartRatingDialog': const SmartRatingDialog(initialRating: 3),
   'SmartLoginRequiredDialog': const SmartLoginRequiredDialog(),
-  'SmartDataDialog': SmartDataDialog<String, void>.future(
-    fetch: () => SynchronousFuture('data'),
-    builder: (_, data) => Text(data),
-  ),
 };
 
 /// Every sheet of the package, by name.

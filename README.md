@@ -20,7 +20,7 @@ Every image is rendered from the real widgets.
 
 ## Features
 
-- **40 dialogs and 24 bottom sheets**: alerts, confirmation, input, progress,
+- **36 dialogs and 24 bottom sheets**: alerts, confirmation, input, progress,
   selection, search, filters, and everything from a product to order tracking.
 - **iOS style by default**, on Android, web and desktop too: glass, system colours,
   capsule buttons and iOS controls, in light and dark mode.
@@ -141,7 +141,7 @@ default. The tenth style, `adaptive`, is Liquid Glass on iOS and macOS and Mater
 
 ### Dialogs
 
-All 40, in the iOS style. Select a name for its code.
+All 36, in the iOS style. Select a name for its code.
 Payments in the pictures are mocked.
 
 #### Badge dialogs
@@ -208,8 +208,6 @@ final leave = await SmartDialog.header(
 | :---: | :---: | :---: | :---: |
 | <img src="screenshots/dialogs/SmartAlertDialog.png" width="190" alt="SmartAlertDialog"> | <img src="screenshots/dialogs/SmartConfirmDialog.png" width="190" alt="SmartConfirmDialog"> | <img src="screenshots/dialogs/SmartInputDialog.png" width="190" alt="SmartInputDialog"> | <img src="screenshots/dialogs/SmartPermissionDialog.png" width="190" alt="SmartPermissionDialog"> |
 | <sub>[`SmartAlertDialog`](docs/dialogs.md#smartalertdialog)</sub> | <sub>[`SmartConfirmDialog`](docs/dialogs.md#smartconfirmdialog)</sub> | <sub>[`SmartInputDialog`](docs/dialogs.md#smartinputdialog)</sub> | <sub>[`SmartPermissionDialog`](docs/dialogs.md#smartpermissiondialog)</sub> |
-| <img src="screenshots/dialogs/SmartCustomDialog.png" width="190" alt="SmartCustomDialog"> | <img src="screenshots/dialogs/SmartFullscreenDialog.png" width="190" alt="SmartFullscreenDialog"> | <img src="screenshots/dialogs/SmartGlassDialog.png" width="190" alt="SmartGlassDialog"> | |
-| <sub>[`SmartCustomDialog`](docs/dialogs.md#smartcustomdialog)</sub> | <sub>[`SmartFullscreenDialog`](docs/dialogs.md#smartfullscreendialog)</sub> | <sub>[`SmartGlassDialog`](docs/dialogs.md#smartglassdialog)</sub> | |
 
 #### Feedback
 
@@ -219,13 +217,6 @@ final leave = await SmartDialog.header(
 | <sub>[`SmartSuccessDialog`](docs/dialogs.md#smartsuccessdialog)</sub> | <sub>[`SmartErrorDialog`](docs/dialogs.md#smarterrordialog)</sub> | <sub>[`SmartWarningDialog`](docs/dialogs.md#smartwarningdialog)</sub> | <sub>[`SmartInfoDialog`](docs/dialogs.md#smartinfodialog)</sub> |
 | <img src="screenshots/dialogs/SmartBadgeDialog.png" width="190" alt="SmartBadgeDialog"> | <img src="screenshots/dialogs/SmartHeaderDialog.png" width="190" alt="SmartHeaderDialog"> | <img src="screenshots/dialogs/SmartLoadingDialog.png" width="190" alt="SmartLoadingDialog"> | <img src="screenshots/dialogs/SmartProgressDialog.png" width="190" alt="SmartProgressDialog"> |
 | <sub>[`SmartBadgeDialog`](docs/dialogs.md#smartbadgedialog)</sub> | <sub>[`SmartHeaderDialog`](docs/dialogs.md#smartheaderdialog)</sub> | <sub>[`SmartLoadingDialog`](docs/dialogs.md#smartloadingdialog)</sub> | <sub>[`SmartProgressDialog`](docs/dialogs.md#smartprogressdialog)</sub> |
-
-#### Data
-
-| | | | |
-| :---: | :---: | :---: | :---: |
-| <img src="screenshots/dialogs/SmartDataDialog.png" width="190" alt="SmartDataDialog"> | | | |
-| <sub>[`SmartDataDialog`](docs/dialogs.md#smartdatadialog)</sub> | | | |
 
 #### Products
 

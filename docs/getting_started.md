@@ -69,12 +69,14 @@ false instead.
 Close a popup from its content with a result:
 
 ```dart
-SmartDialog.custom<int>(
+SmartDialog.show<int>(
   context,
   title: 'Pick a number',
-  builder: (context) => TextButton(
-    onPressed: () => SmartPopup.close(context, 7),
-    child: const Text('Seven'),
+  content: Builder(
+    builder: (context) => TextButton(
+      onPressed: () => SmartPopup.close(context, 7),
+      child: const Text('Seven'),
+    ),
   ),
 );
 ```

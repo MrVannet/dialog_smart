@@ -43,11 +43,12 @@ pictures are mocked.
 
 `SmartDialog` has functions for the common ones: `show`, `confirm`, `success`,
 `error`, `warning`, `info`, `badge`, `header`, `input`, `loading`, `whileLoading`,
-`progress`, `custom`, `fullscreen`, `showData`, `async`, `stream`, `listenable` and
-`paymentResult`.
+`progress`, `showData`, `async`, `stream`, `listenable` and `paymentResult`.
 
-On large windows, `SmartDialogOptions(layout: SmartDialogLayout.sidePanel)` shows
-a dialog at the side.
+For your own content, use `SmartDialog.show(context, content: ...)`.
+
+`SmartDialogOptions(layout: ...)` shows any dialog at the side, for large windows, or
+over the whole screen.
 ''', dialogDemos);
     write('bottom_sheets.md', 'sheets', '''
 # Bottom sheets

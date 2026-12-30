@@ -42,8 +42,6 @@ In an editor, the same text appears when you hover over a name.
 | `SmartDialog.loading` | `SmartPopupController<void>` | Shows a loading dialog and returns a controller to close it. |
 | `SmartDialog.whileLoading` | `Future<T>` | Shows a loading dialog while `task` runs, and returns its result. |
 | `SmartDialog.progress` | `SmartPopupController<void>` | Shows a progress dialog and returns a controller to close it. |
-| `SmartDialog.custom` | `Future<T?>` | Shows your own content. |
-| `SmartDialog.fullscreen` | `Future<T?>` | Shows your own content over the whole screen. |
 | `SmartDialog.showData` | `Future<Object?>` | Shows an object you already have. |
 | `SmartDialog.async` | `Future<Object?>` | Opens at once and shows the data when `fetch` completes. |
 | `SmartDialog.stream` | `Future<Object?>` | Shows the latest value of `stream` until the dialog closes. |
@@ -61,7 +59,6 @@ In an editor, the same text appears when you hover over a name.
 
 | Type | |
 | --- | --- |
-| `SmartDataDialog` | A dialog that opens at once and shows data of type `D` as it arrives, with a result of type `R`. |
 | `SmartCouponDialog` | Lets people choose a coupon or enter a code. |
 | `SmartCheckoutDialog` | Shows an order for a last check. |
 | `SmartPaymentDialog` | Lets people choose how to pay. |
@@ -105,9 +102,6 @@ In an editor, the same text appears when you hover over a name.
 | `SmartConfirmDialog` | Asks a yes-or-no question. |
 | `SmartInputDialog` | Asks for a line of text. |
 | `SmartPermissionDialog` | Explains why a permission is needed, before the system asks for it. |
-| `SmartCustomDialog` | A dialog with your own content. |
-| `SmartFullscreenDialog` | A dialog with your own content that covers the screen. |
-| `SmartGlassDialog` | A dialog with your own content that is always drawn as glass. |
 
 ## Bottom sheets
 
