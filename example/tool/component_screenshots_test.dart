@@ -1,4 +1,4 @@
-// Renders every dialog and sheet for the galleries in ../docs.
+// Renders every dialog and sheet for ../README.md and the galleries in ../docs.
 // Run: flutter test tool/component_screenshots_test.dart
 import 'package:dialog_smart/dialog_smart.dart';
 import 'package:example/data/demo.dart';
@@ -9,25 +9,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'screenshot_support.dart';
 
-/// A colourful page, so that glass has something to show.
-class _Page extends StatelessWidget {
-  const _Page();
-
-  @override
-  Widget build(BuildContext context) => const Scaffold(
-    body: DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFC7D2FE), Color(0xFFFBCFE8), Color(0xFFFDE68A)],
-        ),
-      ),
-      child: SizedBox.expand(),
-    ),
-  );
-}
-
 void main() {
   setUpAll(loadScreenshotFonts);
 
@@ -35,13 +16,13 @@ void main() {
       testWidgets(demo.name, (tester) async {
         await pumpForScreenshot(
           tester,
-          home: const _Page(),
+          home: const ColourfulPage(),
           size: const Size(390, 760),
           pixelRatio: 1.5,
-          setUp: (app) => app.style = SmartPopupStyle.material3,
+          setUp: (app) => app.style = SmartPopupStyle.liquidGlass,
         );
         final popup = demo.build(DemoFlags(demo.flags));
-        final context = tester.element(find.byType(_Page));
+        final context = tester.element(find.byType(ColourfulPage));
         if (popup is SmartDialogWidget) {
           popup.present(context);
         } else if (popup is SmartSheetWidget) {

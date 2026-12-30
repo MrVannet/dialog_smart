@@ -7,6 +7,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+/// A colourful page, so that glass has something to show.
+class ColourfulPage extends StatelessWidget {
+  const ColourfulPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(
+    body: DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF818CF8), Color(0xFFF472B6), Color(0xFFFBBF24)],
+        ),
+      ),
+      child: SizedBox.expand(),
+    ),
+  );
+}
+
 /// Loads the fonts in ../test/fonts, so images do not depend on the machine.
 Future<void> loadScreenshotFonts() async {
   final files = [
