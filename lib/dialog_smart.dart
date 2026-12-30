@@ -27,13 +27,14 @@ export 'src/core/constants/smart_defaults.dart';
 export 'src/core/enums/smart_enums.dart';
 export 'src/core/extensions/smart_context_extensions.dart';
 export 'src/core/presentation/smart_popup.dart'
-    show SmartPopup, SmartPopupController, SmartPopupHost;
+    show SmartPopup, SmartPopupController, SmartPopupHandle, SmartPopupHost;
 export 'src/core/utilities/smart_debouncer.dart';
 export 'src/design_tokens/smart_tokens.dart';
 export 'src/dialogs/ecommerce/smart_checkout_dialogs.dart';
 export 'src/dialogs/ecommerce/smart_order_dialogs.dart';
 export 'src/dialogs/ecommerce/smart_product_dialogs.dart';
 export 'src/dialogs/feedback/smart_feedback_dialogs.dart';
+export 'src/dialogs/feedback/smart_floating_dialog.dart';
 export 'src/dialogs/general/smart_dialog_frame.dart';
 export 'src/dialogs/general/smart_dialog_options.dart';
 export 'src/dialogs/general/smart_dialog_widget.dart' show SmartDialogWidget;

@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import '../core/enums/smart_enums.dart';
+
 /// Every text that the components show or read out by themselves.
 ///
 /// The base class is English. Extend it to translate or reword texts, and pass
@@ -29,6 +31,14 @@ class SmartDialogLocalizations {
         SmartDialogLocalizations,
       ) ??
       _builtIn(Localizations.maybeLocaleOf(context));
+
+  /// General title of a message with this [tone].
+  String ofTone(SmartTone tone) => switch (tone) {
+    SmartTone.neutral || SmartTone.info => info,
+    SmartTone.success => success,
+    SmartTone.warning => warning,
+    SmartTone.error => error,
+  };
 
   static SmartDialogLocalizations _builtIn(Locale? locale) =>
       locale?.languageCode == 'km'

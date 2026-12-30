@@ -25,8 +25,13 @@ void main() {
         if (open.evaluate().isNotEmpty) {
           await tapOn(tester, open);
           expect(tester.takeException(), isNull);
-          // The popup is on top of the page. Leave it like Escape does.
-          tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+          if (demo.name == 'SmartFloatingDialog') {
+            // Going back leaves the page, not the message.
+            await tester.tap(find.byTooltip('Close').last);
+          } else {
+            // The popup is on top of the page. Leave it like Escape does.
+            tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+          }
           await settle(tester);
           expect(find.byKey(const ValueKey('result')), findsOneWidget);
         }
@@ -83,7 +88,7 @@ void main() {
   });
 
   test('every kind of popup is in a gallery', () {
-    expect(dialogDemos.map((demo) => demo.name).toSet(), hasLength(36));
+    expect(dialogDemos.map((demo) => demo.name).toSet(), hasLength(37));
     expect(sheetDemos.map((demo) => demo.name).toSet(), hasLength(24));
     expect(SmartPopupStyle.values, hasLength(10));
   });

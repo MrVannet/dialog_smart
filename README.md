@@ -20,7 +20,7 @@ Every image is rendered from the real widgets.
 
 ## Features
 
-- **36 dialogs and 24 bottom sheets**: alerts, confirmation, input, progress,
+- **37 dialogs and 24 bottom sheets**: alerts, confirmation, input, progress,
   selection, search, filters, and everything from a product to order tracking.
 - **iOS style by default**, on Android, web and desktop too: glass, system colours,
   capsule buttons and iOS controls, in light and dark mode.
@@ -141,7 +141,7 @@ default. The tenth style, `adaptive`, is Liquid Glass on iOS and macOS and Mater
 
 ### Dialogs
 
-All 36, in the iOS style. Select a name for its code.
+All 37, in the iOS style. Select a name for its code.
 Payments in the pictures are mocked.
 
 #### Badge dialogs
@@ -200,6 +200,34 @@ final leave = await SmartDialog.header(
 );
 ```
 
+#### Floating dialogs
+
+A message that floats over the page, with a coloured icon and glow. It closes itself
+after four seconds, and the page stays usable meanwhile. People can close it, or swipe
+it away. Up to three show at a time.
+
+| | | | |
+| :---: | :---: | :---: | :---: |
+| <img src="screenshots/floating/tones.png" width="190" alt="Three floating dialogs"> | <img src="screenshots/floating/swipe.png" width="190" alt="A floating dialog that is swiped away"> | <img src="screenshots/floating/glass.png" width="190" alt="Floating dialogs in Liquid Glass"> | <img src="screenshots/floating/dark.png" width="190" alt="Floating dialogs in the premium dark style"> |
+| iOS | Swiping one away | Liquid Glass | Premium dark |
+
+```dart
+SmartDialog.floating(
+  context,
+  tone: SmartTone.success,
+  title: 'Order placed',
+  message: 'We will tell you when it ships',
+);
+```
+
+| Option | Effect |
+| --- | --- |
+| `tone`, `color`, `icon` | Five tones, or your own colour and icon |
+| `duration` | Time until it closes, or `null` to keep it open. The time stops while it is hovered or touched, and does not run while a screen reader is on |
+| `position` | `SmartFloatingPosition.top` or `bottom` |
+| `onTap` | Runs when the message is tapped, which also closes it |
+| `showClose` | Whether to show the close button |
+
 <!-- dialogs: written by example/tool/galleries_test.dart -->
 
 #### General
@@ -215,8 +243,10 @@ final leave = await SmartDialog.header(
 | :---: | :---: | :---: | :---: |
 | <img src="screenshots/dialogs/SmartSuccessDialog.png" width="190" alt="SmartSuccessDialog"> | <img src="screenshots/dialogs/SmartErrorDialog.png" width="190" alt="SmartErrorDialog"> | <img src="screenshots/dialogs/SmartWarningDialog.png" width="190" alt="SmartWarningDialog"> | <img src="screenshots/dialogs/SmartInfoDialog.png" width="190" alt="SmartInfoDialog"> |
 | <sub>[`SmartSuccessDialog`](docs/dialogs.md#smartsuccessdialog)</sub> | <sub>[`SmartErrorDialog`](docs/dialogs.md#smarterrordialog)</sub> | <sub>[`SmartWarningDialog`](docs/dialogs.md#smartwarningdialog)</sub> | <sub>[`SmartInfoDialog`](docs/dialogs.md#smartinfodialog)</sub> |
-| <img src="screenshots/dialogs/SmartBadgeDialog.png" width="190" alt="SmartBadgeDialog"> | <img src="screenshots/dialogs/SmartHeaderDialog.png" width="190" alt="SmartHeaderDialog"> | <img src="screenshots/dialogs/SmartLoadingDialog.png" width="190" alt="SmartLoadingDialog"> | <img src="screenshots/dialogs/SmartProgressDialog.png" width="190" alt="SmartProgressDialog"> |
-| <sub>[`SmartBadgeDialog`](docs/dialogs.md#smartbadgedialog)</sub> | <sub>[`SmartHeaderDialog`](docs/dialogs.md#smartheaderdialog)</sub> | <sub>[`SmartLoadingDialog`](docs/dialogs.md#smartloadingdialog)</sub> | <sub>[`SmartProgressDialog`](docs/dialogs.md#smartprogressdialog)</sub> |
+| <img src="screenshots/dialogs/SmartBadgeDialog.png" width="190" alt="SmartBadgeDialog"> | <img src="screenshots/dialogs/SmartHeaderDialog.png" width="190" alt="SmartHeaderDialog"> | <img src="screenshots/dialogs/SmartFloatingDialog.png" width="190" alt="SmartFloatingDialog"> | <img src="screenshots/dialogs/SmartLoadingDialog.png" width="190" alt="SmartLoadingDialog"> |
+| <sub>[`SmartBadgeDialog`](docs/dialogs.md#smartbadgedialog)</sub> | <sub>[`SmartHeaderDialog`](docs/dialogs.md#smartheaderdialog)</sub> | <sub>[`SmartFloatingDialog`](docs/dialogs.md#smartfloatingdialog)</sub> | <sub>[`SmartLoadingDialog`](docs/dialogs.md#smartloadingdialog)</sub> |
+| <img src="screenshots/dialogs/SmartProgressDialog.png" width="190" alt="SmartProgressDialog"> | | | |
+| <sub>[`SmartProgressDialog`](docs/dialogs.md#smartprogressdialog)</sub> | | | |
 
 #### Products
 

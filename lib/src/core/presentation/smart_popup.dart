@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 /// Closes and inspects popups.
 abstract final class SmartPopup {
-  static final Expando<Map<Object, Route<Object?>>> _open = Expando();
+  static final Expando<Map<Object, SmartPopupHandle>> _open = Expando();
 
   /// Closes the popup that contains [context] and completes it with [result].
   ///
@@ -26,7 +26,7 @@ abstract final class SmartPopup {
     bool useRootNavigator = true,
   }) =>
       _open[Navigator.of(context, rootNavigator: useRootNavigator)]?[id]
-          ?.isActive ??
+          ?.isShowing() ??
       false;
 
   /// Closes the popup that was opened with [id], if it is showing.
@@ -37,10 +37,37 @@ abstract final class SmartPopup {
     bool useRootNavigator = true,
   }) {
     final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
-    final route = _open[navigator]?[id];
-    if (route != null) closeSmartRoute(route, result);
+    _open[navigator]?[id]?.close(result);
   }
 }
+
+/// How to inspect and close something that is showing.
+typedef SmartPopupHandle = ({
+  bool Function() isShowing,
+  void Function(Object? result) close,
+});
+
+/// Remembers [handle] under [id] until [closed] completes. False when a popup
+/// with an equal id is showing.
+bool registerSmartPopup(
+  NavigatorState navigator,
+  Object id,
+  SmartPopupHandle handle,
+  Future<Object?> closed,
+) {
+  final open = SmartPopup._open[navigator] ??= {};
+  if (open.containsKey(id)) return false;
+  open[id] = handle;
+  // Freed as soon as the popup starts to close, so that it can be reopened
+  // from the code that awaits it.
+  unawaited(closed.whenComplete(() => open.remove(id)));
+  return true;
+}
+
+SmartPopupHandle _handle(Route<Object?> route) => (
+  isShowing: () => route.isActive,
+  close: (result) => closeSmartRoute(route, result),
+);
 
 /// Connects the content of a popup to whatever shows it.
 ///
@@ -86,29 +113,30 @@ Future<T?> pushSmartRoute<T extends Object?>(
   Route<T> route, {
   Object? id,
 }) async {
-  if (id == null) return navigator.push(route);
-  final open = SmartPopup._open[navigator] ??= {};
-  if (open.containsKey(id)) return null;
-  open[id] = route;
-  // Freed as soon as the popup starts to close, so that it can be reopened
-  // from the code that awaits it.
-  unawaited(route.popped.whenComplete(() => open.remove(id)));
+  if (id != null &&
+      !registerSmartPopup(navigator, id, _handle(route), route.popped)) {
+    return null;
+  }
   return navigator.push(route);
 }
 
 /// A handle on a popup that the host app closes, such as a loading dialog.
 class SmartPopupController<T extends Object?> {
   /// Wraps a pushed route and the future of its result.
-  SmartPopupController(this._route, this.closed);
+  SmartPopupController(Route<Object?> route, this.closed)
+    : _popup = _handle(route);
 
-  final Route<Object?> _route;
+  /// Wraps a popup that is not a route.
+  SmartPopupController.fromHandle(this._popup, this.closed);
+
+  final SmartPopupHandle _popup;
 
   /// Completes with the result when the popup has closed.
   final Future<T?> closed;
 
   /// Whether the popup is showing.
-  bool get isShowing => _route.isActive;
+  bool get isShowing => _popup.isShowing();
 
   /// Closes the popup. Safe to call more than once.
-  void close([T? result]) => closeSmartRoute(_route, result);
+  void close([T? result]) => _popup.close(result);
 }

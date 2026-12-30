@@ -250,6 +250,37 @@ final List<Demo> dialogDemos = [
     ].join('\n'),
   ),
   Demo(
+    name: 'SmartFloatingDialog',
+    about: 'Floats over the page and closes itself.',
+    group: 'Feedback',
+    flags: const {'Warning': false, 'At the bottom': false, 'Stays': false},
+    build: (flags) => SmartFloatingDialog(
+      tone: flags['Warning'] ? SmartTone.warning : SmartTone.success,
+      title: flags['Warning'] ? 'Low battery' : 'Order placed',
+      message: flags['Warning'] ? '10% left' : 'We will tell you when it ships',
+      position: flags['At the bottom']
+          ? SmartFloatingPosition.bottom
+          : SmartFloatingPosition.top,
+      duration: flags['Stays'] ? null : SmartFloatingDialog.defaultDuration,
+    ),
+    code: (flags) => [
+      r'const SmartFloatingDialog(',
+      flags['Warning']
+          ? r'  tone: SmartTone.warning,'
+          : r'  tone: SmartTone.success,',
+      if (flags['Warning']) ...[
+        r'''  title: 'Low battery',''',
+        r'''  message: '10% left',''',
+      ] else ...[
+        r'''  title: 'Order placed',''',
+        r'''  message: 'We will tell you when it ships',''',
+      ],
+      if (flags['At the bottom']) r'  position: SmartFloatingPosition.bottom,',
+      if (flags['Stays']) r'  duration: null,',
+      r')',
+    ].join('\n'),
+  ),
+  Demo(
     name: 'SmartLoadingDialog',
     about: 'Blocks the app while something short happens.',
     group: 'Feedback',

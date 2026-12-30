@@ -42,8 +42,8 @@ such as `product` and `save`, which is in `example/lib/data`. Payments in the
 pictures are mocked.
 
 `SmartDialog` has functions for the common ones: `show`, `confirm`, `success`,
-`error`, `warning`, `info`, `badge`, `header`, `input`, `loading`, `whileLoading`,
-`progress`, `showData`, `async`, `stream`, `listenable` and `paymentResult`.
+`error`, `warning`, `info`, `badge`, `header`, `floating`, `input`, `loading`,
+`whileLoading`, `progress`, `showData`, `async`, `stream`, `listenable` and `paymentResult`.
 
 For your own content, use `SmartDialog.show(context, content: ...)`.
 

@@ -5,8 +5,8 @@ such as `product` and `save`, which is in `example/lib/data`. Payments in the
 pictures are mocked.
 
 `SmartDialog` has functions for the common ones: `show`, `confirm`, `success`,
-`error`, `warning`, `info`, `badge`, `header`, `input`, `loading`, `whileLoading`,
-`progress`, `showData`, `async`, `stream`, `listenable` and `paymentResult`.
+`error`, `warning`, `info`, `badge`, `header`, `floating`, `input`, `loading`,
+`whileLoading`, `progress`, `showData`, `async`, `stream`, `listenable` and `paymentResult`.
 
 For your own content, use `SmartDialog.show(context, content: ...)`.
 
@@ -169,6 +169,20 @@ final result = await const SmartHeaderDialog(
   message: 'Do you want to log out?',
   confirmText: 'Yes',
   cancelText: 'No',
+).open(context);
+```
+
+### SmartFloatingDialog
+
+Floats over the page and closes itself.
+
+<img src="../screenshots/dialogs/SmartFloatingDialog.png" width="260" alt="SmartFloatingDialog">
+
+```dart
+final result = await const SmartFloatingDialog(
+  tone: SmartTone.success,
+  title: 'Order placed',
+  message: 'We will tell you when it ships',
 ).open(context);
 ```
 

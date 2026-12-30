@@ -13,6 +13,7 @@ import '../styles/smart_popup_style.dart';
 import '../widgets/smart_action_bar.dart';
 import 'ecommerce/smart_checkout_dialogs.dart';
 import 'feedback/smart_feedback_dialogs.dart';
+import 'feedback/smart_floating_dialog.dart';
 import 'general/smart_dialog_frame.dart';
 import 'general/smart_dialog_options.dart';
 import 'general/smart_dialog_widget.dart';
@@ -217,6 +218,36 @@ abstract final class SmartDialog {
     confirmText: confirmText,
     cancelText: cancelText,
     onConfirm: onConfirm,
+  ).open(context, _options(style, animation, options));
+
+  /// Shows a message that floats over the page and closes itself after
+  /// [duration]. True when it was tapped.
+  ///
+  /// People can go on using the page. Needs no `await`.
+  static Future<bool?> floating(
+    BuildContext context, {
+    SmartTone tone = SmartTone.info,
+    String? title,
+    String? message,
+    Widget? icon,
+    Color? color,
+    Duration? duration = SmartFloatingDialog.defaultDuration,
+    SmartFloatingPosition position = SmartFloatingPosition.top,
+    bool showClose = true,
+    VoidCallback? onTap,
+    SmartPopupStyle? style,
+    SmartAnimation? animation,
+    SmartDialogOptions? options,
+  }) => SmartFloatingDialog(
+    tone: tone,
+    title: title,
+    message: message,
+    icon: icon,
+    color: color,
+    duration: duration,
+    position: position,
+    showClose: showClose,
+    onTap: onTap,
   ).open(context, _options(style, animation, options));
 
   /// Asks for a line of text. Null when cancelled.

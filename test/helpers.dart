@@ -293,6 +293,11 @@ Map<String, SmartDialogWidget<Object?>> allDialogs() => {
     confirmText: 'Yes',
     cancelText: 'No',
   ),
+  'SmartFloatingDialog': const SmartFloatingDialog(
+    tone: SmartTone.success,
+    title: 'Saved',
+    message: 'Your changes are online',
+  ),
   'SmartLoadingDialog': const SmartLoadingDialog(),
   'SmartProgressDialog': SmartProgressDialog(
     progress: ValueNotifier(0.4),

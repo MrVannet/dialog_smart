@@ -229,12 +229,7 @@ abstract class _SmartToneDialog extends SmartFeedbackDialog {
   });
 
   @override
-  String defaultTitle(SmartDialogLocalizations texts) => switch (tone) {
-    SmartTone.neutral || SmartTone.info => texts.info,
-    SmartTone.success => texts.success,
-    SmartTone.warning => texts.warning,
-    SmartTone.error => texts.error,
-  };
+  String defaultTitle(SmartDialogLocalizations texts) => texts.ofTone(tone);
 
   @override
   bool get isAlert => tone == SmartTone.warning || tone == SmartTone.error;
