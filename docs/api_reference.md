@@ -39,6 +39,7 @@ In an editor, the same text appears when you hover over a name.
 | `SmartDialog.input` | `Future<String?>` | Asks for a line of text. |
 | `SmartDialog.badge` | `Future<bool?>` | Shows a message with a badge on the top edge and round, coloured buttons. |
 | `SmartDialog.header` | `Future<bool?>` | Shows a message below a coloured header with an animated icon. |
+| `SmartDialog.floating` | `Future<bool?>` | Shows a message that floats over the page and closes itself after `duration`. |
 | `SmartDialog.loading` | `SmartPopupController<void>` | Shows a loading dialog and returns a controller to close it. |
 | `SmartDialog.whileLoading` | `Future<T>` | Shows a loading dialog while `task` runs, and returns its result. |
 | `SmartDialog.progress` | `SmartPopupController<void>` | Shows a progress dialog and returns a controller to close it. |
@@ -94,6 +95,7 @@ In an editor, the same text appears when you hover over a name.
 | `SmartInfoDialog` | Informs about something. |
 | `SmartBadgeDialog` | A message with a bright badge on its top edge and round, coloured buttons. |
 | `SmartHeaderDialog` | A message below a coloured header with an animated icon. |
+| `SmartFloatingDialog` | A message that floats over the page, with a coloured icon and glow. |
 | `SmartLoadingDialog` | Shows that something is running. |
 | `SmartProgressDialog` | Shows how far something is. |
 | `SmartDialogFrame` | The standard layout of a dialog: icon, title, message, content, actions. |
@@ -294,6 +296,7 @@ In an editor, the same text appears when you hover over a name.
 | --- | --- |
 | `SmartDefaults` | Default values shared by the components. |
 | `SmartDialogLayout` | Where a dialog is placed on the screen. |
+| `SmartFloatingPosition` | The edge of the screen at which a floating dialog appears. |
 | `SmartSheetLayout` | Where a bottom sheet is placed on the screen. |
 | `SmartActionKind` | Visual weight of a button. |
 | `SmartTone` | Meaning conveyed by a dialog, badge or icon. |

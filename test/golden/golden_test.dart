@@ -114,6 +114,17 @@ void main() {
     style: SmartPopupStyle.liquidGlass,
     size: const Size(390, 440),
   );
+  for (final (name, style) in [
+    ('floating_dialog', SmartPopupStyle.ios),
+    ('floating_dialog_dark', SmartPopupStyle.premiumDark),
+  ]) {
+    golden(
+      name,
+      'SmartFloatingDialog',
+      style: style,
+      size: const Size(390, 220),
+    );
+  }
   golden('product_dialog', 'SmartProductDialog');
   golden('checkout_dialog', 'SmartCheckoutDialog');
   golden('payment_success', 'SmartPaymentSuccessDialog');

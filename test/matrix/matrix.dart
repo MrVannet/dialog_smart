@@ -56,7 +56,10 @@ void matrix(
       expect(tester.takeException(), isNull);
       expect(
         find.byWidgetPredicate(
-          (w) => w is SmartDialogFrame || w is SmartSheetFrame,
+          (w) =>
+              w is SmartDialogFrame ||
+              w is SmartSheetFrame ||
+              w is SmartFloatingDialog,
         ),
         findsWidgets,
       );

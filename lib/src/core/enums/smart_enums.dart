@@ -10,6 +10,15 @@ enum SmartDialogLayout {
   fullscreen,
 }
 
+/// The edge of the screen at which a floating dialog appears.
+enum SmartFloatingPosition {
+  /// Below the status bar.
+  top,
+
+  /// Above the navigation bar and the keyboard.
+  bottom,
+}
+
 /// Where a bottom sheet is placed on the screen.
 enum SmartSheetLayout {
   /// A bottom sheet on phones, a centred panel on tablets and a side panel on
