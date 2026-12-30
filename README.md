@@ -3,6 +3,7 @@
 **Modern, adaptive and data-driven dialog experiences for Flutter.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Pub points](https://img.shields.io/pub/points/dialog_smart)](https://pub.dev/packages/dialog_smart/score)
 ![Version 0.0.1](https://img.shields.io/badge/version-0.0.1-4F46E5.svg)
 ![Flutter 3.47+](https://img.shields.io/badge/Flutter-3.47%2B-02569B.svg?logo=flutter)
 ![Platforms](https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20web%20%7C%20macos%20%7C%20windows%20%7C%20linux-555.svg)
