@@ -98,13 +98,11 @@ void main() {
     'Continue shopping',
   );
   opens(
-    'custom',
-    (context) => SmartDialog.custom(
+    'show with your own content',
+    (context) => SmartDialog.show(
       context,
       style: SmartPopupStyle.liquidGlass,
-      builder: (context) {
-        return const CustomContentWidget();
-      },
+      content: const CustomContentWidget(),
     ),
     'Custom content',
   );

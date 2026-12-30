@@ -6,11 +6,12 @@ pictures are mocked.
 
 `SmartDialog` has functions for the common ones: `show`, `confirm`, `success`,
 `error`, `warning`, `info`, `badge`, `header`, `input`, `loading`, `whileLoading`,
-`progress`, `custom`, `fullscreen`, `showData`, `async`, `stream`, `listenable` and
-`paymentResult`.
+`progress`, `showData`, `async`, `stream`, `listenable` and `paymentResult`.
 
-On large windows, `SmartDialogOptions(layout: SmartDialogLayout.sidePanel)` shows
-a dialog at the side.
+For your own content, use `SmartDialog.show(context, content: ...)`.
+
+`SmartDialogOptions(layout: ...)` shows any dialog at the side, for large windows, or
+over the whole screen.
 
 ## General
 
@@ -80,57 +81,6 @@ final result = await const SmartPermissionDialog(
   title: 'Allow notifications?',
   message: 'You can change this at any time.',
   reasons: ['Know when an order ships', 'Hear about price drops'],
-).open(context);
-```
-
-### SmartCustomDialog
-
-Your own content in the frame of the package.
-
-<img src="../screenshots/dialogs/SmartCustomDialog.png" width="260" alt="SmartCustomDialog">
-
-```dart
-final result = await SmartCustomDialog<void>(
-  title: 'Opening hours',
-  showClose: true,
-  builder: (context) => const Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      ListTile(title: Text('Monday to Friday'), trailing: Text('9 – 18')),
-      ListTile(title: Text('Saturday'), trailing: Text('10 – 16')),
-    ],
-  ),
-).open(context);
-```
-
-### SmartFullscreenDialog
-
-Fills the window, for longer tasks.
-
-<img src="../screenshots/dialogs/SmartFullscreenDialog.png" width="260" alt="SmartFullscreenDialog">
-
-```dart
-final result = await SmartFullscreenDialog<bool>(
-  title: 'Edit profile',
-  actions: const [SmartPopupAction(label: 'Save', value: true)],
-  builder: (context) => const SmartTextField(
-    label: 'About you',
-    maxLines: 5,
-  ),
-).open(context);
-```
-
-### SmartGlassDialog
-
-Always liquid glass, whatever the theme says.
-
-<img src="../screenshots/dialogs/SmartGlassDialog.png" width="260" alt="SmartGlassDialog">
-
-```dart
-final result = await SmartGlassDialog<void>(
-  title: 'Now playing',
-  showClose: true,
-  builder: (context) => const Text('Slow Morning, side B'),
 ).open(context);
 ```
 
@@ -243,26 +193,6 @@ final result = await SmartProgressDialog(
   title: 'Uploading photos',
   progress: progress,
   onCancel: () => debugPrint('Cancelled'),
-).open(context);
-```
-
-## Data
-
-### SmartDataDialog
-
-Loads its content and handles every state.
-
-<img src="../screenshots/dialogs/SmartDataDialog.png" width="260" alt="SmartDataDialog">
-
-```dart
-final result = await SmartDataDialog<List<String>, void>.future(
-  title: 'New arrivals',
-  fetch: loadNames,
-  builder: (context, names) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [for (final name in names.take(4)) Text(name)],
-  ),
 ).open(context);
 ```
 

@@ -448,17 +448,36 @@ void main() {
     final context = await pumpHost(tester);
     late Brightness inside;
     unawaited(
-      SmartDialog.custom<void>(
+      SmartDialog.show<void>(
         context,
         style: SmartPopupStyle.premiumDark,
-        builder: (context) {
-          inside = Theme.of(context).brightness;
-          return const Text('x');
-        },
+        content: Builder(
+          builder: (context) {
+            inside = Theme.of(context).brightness;
+            return const Text('x');
+          },
+        ),
       ),
     );
     await settle(tester);
     expect(inside, Brightness.dark);
+  });
+
+  testWidgets('any dialog can cover the screen', (tester) async {
+    final context = await pumpHost(tester);
+    final result = SmartDialog.info(
+      context,
+      title: 'Large',
+      options: const SmartDialogOptions(layout: SmartDialogLayout.fullscreen),
+    );
+    await settle(tester);
+    expect(
+      tester.getSize(find.byType(SmartSurface)),
+      tester.view.physicalSize / tester.view.devicePixelRatio,
+    );
+    await tester.tap(find.text('OK'));
+    await settle(tester);
+    expect(await result, isTrue);
   });
 
   testWidgets('reduced motion does not move the dialog', (tester) async {
@@ -497,9 +516,9 @@ void main() {
         ),
       );
       unawaited(
-        SmartDialog.custom<void>(
+        SmartDialog.show<void>(
           context,
-          builder: (_) => const SmartGlass(child: Text('nested')),
+          content: const SmartGlass(child: Text('nested')),
         ),
       );
       await settle(tester);

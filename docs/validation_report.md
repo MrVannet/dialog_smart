@@ -7,11 +7,11 @@ Xcode 27.2 on an Apple silicon Mac (M4).
 | --- | --- |
 | `dart format .` | No changes needed |
 | `flutter analyze`, package and example | No issues |
-| `flutter test`, package | 1071 passed: 138 unit and widget, 896 matrix, 37 golden |
-| `flutter test`, example | 221 passed |
-| Line coverage of the package | 94.2% (4741 of 5035 lines), golden tests included |
+| `flutter test`, package | 1016 passed: 139 unit and widget, 840 matrix, 37 golden |
+| `flutter test`, example | 213 passed |
+| Line coverage of the package | 94.3% (4709 of 4994 lines), golden tests included |
 | Dart code in the README and guides | 48 blocks compile |
-| Code shown in the galleries | 124 variants compile |
+| Code shown in the galleries | 118 variants compile |
 | BLoC, Firestore and Supabase examples | Compile against the current packages. Not run: no backend |
 | `flutter pub publish --dry-run` | 0 warnings |
 

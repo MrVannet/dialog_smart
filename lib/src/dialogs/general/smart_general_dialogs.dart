@@ -5,11 +5,9 @@ import 'package:flutter/material.dart';
 import '../../animations/smart_effects.dart';
 import '../../core/enums/smart_enums.dart';
 import '../../localization/smart_dialog_localizations.dart';
-import '../../styles/smart_popup_style.dart';
 import '../../widgets/smart_action_bar.dart';
 import '../../widgets/smart_text_field.dart';
 import 'smart_dialog_frame.dart';
-import 'smart_dialog_options.dart';
 import 'smart_dialog_widget.dart';
 
 /// A dialog with a title, a message, optional content and any actions.
@@ -346,101 +344,4 @@ class SmartPermissionDialog extends SmartDialogWidget<bool> {
             ),
     );
   }
-}
-
-/// A dialog with your own content.
-class SmartCustomDialog<T extends Object?> extends SmartDialogWidget<T> {
-  /// Creates a dialog.
-  const SmartCustomDialog({
-    super.key,
-    this.title,
-    this.actions = const [],
-    this.showClose = false,
-    this.scrollable = true,
-    this.padding,
-    this.maxWidth,
-    this.semanticLabel,
-    required this.builder,
-  });
-
-  /// Title.
-  final String? title;
-
-  /// Buttons, with the main one last.
-  final List<SmartPopupAction<T>> actions;
-
-  /// Whether a close button is shown in the corner.
-  final bool showClose;
-
-  /// Whether the dialog scrolls the content. Turn it off if the content is a
-  /// scroll view.
-  final bool scrollable;
-
-  /// Padding around everything.
-  final EdgeInsets? padding;
-
-  /// Widest the dialog gets.
-  final double? maxWidth;
-
-  /// Name for screen readers, if there is no title.
-  final String? semanticLabel;
-
-  /// Builds the content.
-  final WidgetBuilder builder;
-
-  @override
-  Widget build(BuildContext context) => _build(context);
-
-  Widget _build(BuildContext context, {SmartPopupStyle? style}) =>
-      SmartDialogFrame<T>(
-        title: title,
-        actions: actions,
-        showClose: showClose,
-        scrollable: scrollable,
-        padding: padding,
-        maxWidth: maxWidth,
-        semanticLabel: semanticLabel,
-        textAlign: TextAlign.start,
-        style: style,
-        child: Builder(builder: builder),
-      );
-}
-
-/// A dialog with your own content that covers the screen.
-class SmartFullscreenDialog<T extends Object?> extends SmartCustomDialog<T> {
-  /// Creates a dialog.
-  const SmartFullscreenDialog({
-    super.key,
-    super.title,
-    super.actions,
-    super.showClose = true,
-    super.scrollable,
-    super.padding,
-    super.semanticLabel,
-    required super.builder,
-  });
-
-  @override
-  SmartDialogOptions get defaultOptions =>
-      const SmartDialogOptions(layout: SmartDialogLayout.fullscreen);
-}
-
-/// A dialog with your own content that is always drawn as glass.
-class SmartGlassDialog<T extends Object?> extends SmartCustomDialog<T> {
-  /// Creates a dialog.
-  const SmartGlassDialog({
-    super.key,
-    super.title,
-    super.actions,
-    super.showClose,
-    super.scrollable,
-    super.padding,
-    super.maxWidth,
-    super.semanticLabel,
-    required super.builder,
-  });
-
-  @override
-  Widget build(BuildContext context) =>
-      _build(context, style: SmartPopupStyle.liquidGlass);
 }

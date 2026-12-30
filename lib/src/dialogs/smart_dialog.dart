@@ -11,10 +11,11 @@ import '../ecommerce/payment/smart_payment_result.dart';
 import '../localization/smart_dialog_localizations.dart';
 import '../styles/smart_popup_style.dart';
 import '../widgets/smart_action_bar.dart';
-import 'dynamic/smart_data_dialog.dart';
 import 'ecommerce/smart_checkout_dialogs.dart';
 import 'feedback/smart_feedback_dialogs.dart';
+import 'general/smart_dialog_frame.dart';
 import 'general/smart_dialog_options.dart';
+import 'general/smart_dialog_widget.dart';
 import 'general/smart_general_dialogs.dart';
 
 /// Opens dialogs.
@@ -296,61 +297,6 @@ abstract final class SmartDialog {
     onCancel: onCancel,
   ).present(context, _options(style, animation, options));
 
-  /// Shows your own content.
-  ///
-  /// Close it from the content with `SmartPopup.close(context, result)`. Set
-  /// [scrollable] to false if the content is a scroll view.
-  static Future<T?> custom<T extends Object?>(
-    BuildContext context, {
-    required WidgetBuilder builder,
-    String? title,
-    List<SmartPopupAction<T>> actions = const [],
-    bool showClose = false,
-    bool scrollable = true,
-    EdgeInsets? padding,
-    double? maxWidth,
-    SmartPopupStyle? style,
-    SmartAnimation? animation,
-    bool? barrierDismissible,
-    SmartDialogLayout? layout,
-    SmartDialogOptions? options,
-  }) =>
-      SmartCustomDialog<T>(
-        title: title,
-        actions: actions,
-        showClose: showClose,
-        scrollable: scrollable,
-        padding: padding,
-        maxWidth: maxWidth,
-        builder: builder,
-      ).open(
-        context,
-        _options(
-          style,
-          animation,
-          options,
-          barrierDismissible: barrierDismissible,
-          layout: layout,
-        ),
-      );
-
-  /// Shows your own content over the whole screen.
-  static Future<T?> fullscreen<T extends Object?>(
-    BuildContext context, {
-    required WidgetBuilder builder,
-    String? title,
-    List<SmartPopupAction<T>> actions = const [],
-    bool scrollable = true,
-    SmartPopupStyle? style,
-    SmartAnimation? animation,
-    SmartDialogOptions? options,
-  }) => SmartFullscreenDialog<T>(
-    title: title,
-    actions: actions,
-    scrollable: scrollable,
-    builder: builder,
-  ).open(context, _options(style, animation, options));
-
   /// Shows an object you already have.
   static Future<Object?> showData<D>(
     BuildContext context, {
@@ -361,20 +307,16 @@ abstract final class SmartDialog {
     SmartPopupStyle? style,
     SmartAnimation? animation,
     SmartDialogOptions? options,
-  }) => custom<Object?>(
-    context,
+  }) => _ContentDialog(
     title: title,
     scrollable: scrollable,
-    style: style,
-    animation: animation,
-    options: options,
     builder: (context) => builder(context, data),
-  );
+  ).open(context, _options(style, animation, options));
 
   /// Opens at once and shows the data when [fetch] completes.
   ///
-  /// [fetch] runs once, and again when people try again after an error. Use a
-  /// [SmartDataDialog] if the dialog has a typed result.
+  /// [fetch] runs once, and again when people try again after an error. For
+  /// a typed result, put a [SmartAsyncView] in the content of [show].
   static Future<Object?> async<D>(
     BuildContext context, {
     required Future<D> Function() fetch,
@@ -387,15 +329,17 @@ abstract final class SmartDialog {
     SmartPopupStyle? style,
     SmartAnimation? animation,
     SmartDialogOptions? options,
-  }) => SmartDataDialog<D, Object?>.future(
+  }) => _ContentDialog(
     title: title,
     scrollable: scrollable,
-    fetch: fetch,
-    builder: builder,
-    builders: SmartStateBuilders(
-      loading: loadingBuilder,
-      empty: emptyBuilder,
-      error: errorBuilder,
+    builder: (_) => SmartAsyncView<D>.future(
+      fetch: fetch,
+      builder: builder,
+      builders: SmartStateBuilders(
+        loading: loadingBuilder,
+        empty: emptyBuilder,
+        error: errorBuilder,
+      ),
     ),
   ).open(context, _options(style, animation, options));
 
@@ -417,17 +361,19 @@ abstract final class SmartDialog {
     SmartPopupStyle? style,
     SmartAnimation? animation,
     SmartDialogOptions? options,
-  }) => SmartDataDialog<D, Object?>.stream(
+  }) => _ContentDialog(
     title: title,
     scrollable: scrollable,
-    stream: stream,
-    resubscribe: resubscribe,
-    initialData: initialData,
-    builder: builder,
-    builders: SmartStateBuilders(
-      loading: loadingBuilder,
-      empty: emptyBuilder,
-      error: errorBuilder,
+    builder: (_) => SmartAsyncView<D>.stream(
+      stream: stream,
+      resubscribe: resubscribe,
+      initialData: initialData,
+      builder: builder,
+      builders: SmartStateBuilders(
+        loading: loadingBuilder,
+        empty: emptyBuilder,
+        error: errorBuilder,
+      ),
     ),
   ).open(context, _options(style, animation, options));
 
@@ -442,18 +388,14 @@ abstract final class SmartDialog {
     SmartPopupStyle? style,
     SmartAnimation? animation,
     SmartDialogOptions? options,
-  }) => custom<Object?>(
-    context,
+  }) => _ContentDialog(
     title: title,
     scrollable: scrollable,
-    style: style,
-    animation: animation,
-    options: options,
     builder: (context) => ListenableBuilder(
       listenable: listenable,
       builder: (context, _) => builder(context, listenable),
     ),
-  );
+  ).open(context, _options(style, animation, options));
 
   /// Shows the dialog that fits the outcome of a payment.
   ///
@@ -495,6 +437,28 @@ abstract final class SmartDialog {
         };
     }
   }
+}
+
+/// Shows the content of [SmartDialog.showData], [SmartDialog.async],
+/// [SmartDialog.stream] and [SmartDialog.listenable].
+class _ContentDialog extends SmartDialogWidget<Object?> {
+  const _ContentDialog({
+    this.title,
+    required this.scrollable,
+    required this.builder,
+  });
+
+  final String? title;
+  final bool scrollable;
+  final WidgetBuilder builder;
+
+  @override
+  Widget build(BuildContext context) => SmartDialogFrame<Object?>(
+    title: title,
+    scrollable: scrollable,
+    textAlign: TextAlign.start,
+    child: Builder(builder: builder),
+  );
 }
 
 /// What people want to do after [SmartDialog.paymentResult].
