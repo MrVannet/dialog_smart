@@ -1,7 +1,7 @@
 name: dialog_smart
 description: >-
-  Modern, adaptive and data-driven dialogs, bottom sheets and e-commerce UI
-  components for Flutter, with Liquid Glass and Material 3 styles.
+  Modern, data-driven dialogs, bottom sheets and e-commerce UI components for
+  Flutter, in iOS style by default, with Liquid Glass and Material 3 styles.
 version: 0.0.1
 repository: https://github.com/MrVannet/dialog_smart
 issue_tracker: https://github.com/MrVannet/dialog_smart/issues
