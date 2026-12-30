@@ -287,6 +287,12 @@ Map<String, SmartDialogWidget<Object?>> allDialogs() => {
     message: 'Low battery',
     cancelText: 'Cancel',
   ),
+  'SmartHeaderDialog': const SmartHeaderDialog(
+    title: 'Are you sure?',
+    message: 'Do you want to log out?',
+    confirmText: 'Yes',
+    cancelText: 'No',
+  ),
   'SmartLoadingDialog': const SmartLoadingDialog(),
   'SmartProgressDialog': SmartProgressDialog(
     progress: ValueNotifier(0.4),

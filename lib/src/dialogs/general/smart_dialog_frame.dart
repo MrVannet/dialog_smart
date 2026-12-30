@@ -23,6 +23,7 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
     super.key,
     this.badge,
     this.badgeSize = 88,
+    this.header,
     this.icon,
     this.title,
     this.message,
@@ -47,6 +48,9 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
 
   /// Diameter of [badge], including the ring.
   final double badgeSize;
+
+  /// Shown at the top, from edge to edge. Scrolls with the content.
+  final Widget? header;
 
   /// Shown above the title.
   final Widget? icon;
@@ -277,27 +281,31 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
         final insets = bar == null || low
             ? padding
             : padding.copyWith(bottom: 0);
-        final Widget content = scrollable
-            ? SingleChildScrollView(
-                padding: insets,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [...body, ?child, if (low) ?bar],
-                ),
-              )
-            : Padding(
-                padding: insets,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ...body,
-                    if (child != null) Flexible(child: child!),
-                    if (low) ?bar,
-                  ],
-                ),
+        final padded = Padding(
+          padding: insets,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ...body,
+              if (child != null) scrollable ? child! : Flexible(child: child!),
+              if (low) ?bar,
+            ],
+          ),
+        );
+        final inner = header == null
+            ? padded
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  header!,
+                  scrollable ? padded : Flexible(child: padded),
+                ],
               );
+        final content = scrollable
+            ? SingleChildScrollView(child: inner)
+            : inner;
         return Stack(
           children: [
             Column(

@@ -288,6 +288,28 @@ final List<Demo> dialogDemos = [
     ].join('\n'),
   ),
   Demo(
+    name: 'SmartHeaderDialog',
+    about: 'A coloured header with an animated icon.',
+    group: 'Feedback',
+    flags: const {'Warning': false, 'Cancel button': true},
+    build: (flags) => SmartHeaderDialog(
+      tone: flags['Warning'] ? SmartTone.warning : SmartTone.success,
+      title: 'Are you sure?',
+      message: 'Do you want to log out?',
+      confirmText: 'Yes',
+      cancelText: flags['Cancel button'] ? 'No' : null,
+    ),
+    code: (flags) => [
+      r'const SmartHeaderDialog(',
+      if (flags['Warning']) r'  tone: SmartTone.warning,',
+      r'''  title: 'Are you sure?',''',
+      r'''  message: 'Do you want to log out?',''',
+      r'''  confirmText: 'Yes',''',
+      if (flags['Cancel button']) r'''  cancelText: 'No',''',
+      r')',
+    ].join('\n'),
+  ),
+  Demo(
     name: 'SmartLoadingDialog',
     about: 'Blocks the app while something short happens.',
     group: 'Feedback',

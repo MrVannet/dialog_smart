@@ -616,4 +616,73 @@ void main() {
       }
     });
   });
+
+  group('header dialog', () {
+    Finder header() => find
+        .ancestor(
+          of: find.byIcon(Icons.check_rounded),
+          matching: find.byType(ColoredBox),
+        )
+        .first;
+
+    testWidgets('fills the top of the card and returns the choice', (
+      tester,
+    ) async {
+      final context = await pumpHost(tester);
+      for (final (label, expected) in [('Yes', true), ('No', false)]) {
+        final result = SmartDialog.header(
+          context,
+          title: 'Are you sure?',
+          confirmText: 'Yes',
+          cancelText: 'No',
+        );
+        await settle(tester);
+        final card = tester.getRect(find.byType(SmartSurface));
+        final top = tester.getRect(header());
+        expect(top.topLeft, card.topLeft);
+        expect(top.width, card.width);
+        expect(
+          tester.getTopLeft(find.text('Are you sure?')).dy,
+          greaterThan(top.bottom),
+        );
+        await tester.tap(find.text(label));
+        await settle(tester);
+        expect(await result, expected);
+      }
+    });
+
+    double iconSize(WidgetTester tester) =>
+        tester.getRect(find.byIcon(Icons.check_rounded)).width;
+
+    testWidgets('the icon grows', (tester) async {
+      final context = await pumpHost(tester);
+      unawaited(SmartDialog.header(context, animation: SmartAnimation.fade));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(iconSize(tester), lessThan(10));
+      await settle(tester);
+      expect(iconSize(tester), moreOrLessEquals(48));
+    });
+
+    testWidgets('the icon does not move with reduced motion', (tester) async {
+      final context = await pumpHost(tester, reduceMotion: true);
+      unawaited(SmartDialog.header(context));
+      await tester.pump();
+      await tester.pump();
+      expect(iconSize(tester), moreOrLessEquals(48));
+      await settle(tester);
+    });
+
+    testWidgets('the buttons can be reached in a low window', (tester) async {
+      setSize(tester, const Size(640, 240));
+      final context = await pumpHost(tester);
+      final result = SmartDialog.header(context);
+      await settle(tester);
+      await tester.ensureVisible(find.text('OK'));
+      await settle(tester);
+      await tester.tap(find.text('OK'));
+      await settle(tester);
+      expect(await result, isTrue);
+    });
+  });
 }

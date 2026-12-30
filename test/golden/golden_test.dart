@@ -90,6 +90,18 @@ void main() {
     style: SmartPopupStyle.premiumDark,
     size: const Size(390, 420),
   );
+  golden(
+    'header_dialog',
+    'SmartHeaderDialog',
+    style: SmartPopupStyle.minimal,
+    size: const Size(390, 440),
+  );
+  golden(
+    'header_dialog_glass',
+    'SmartHeaderDialog',
+    style: SmartPopupStyle.liquidGlass,
+    size: const Size(390, 440),
+  );
   golden('product_dialog', 'SmartProductDialog');
   golden('checkout_dialog', 'SmartCheckoutDialog');
   golden('payment_success', 'SmartPaymentSuccessDialog');

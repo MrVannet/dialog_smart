@@ -190,23 +190,13 @@ class SmartInfoDialog extends SmartFeedbackDialog {
   String defaultTitle(SmartDialogLocalizations texts) => texts.info;
 }
 
-/// A message with a bright badge on its top edge and round, coloured buttons.
-///
-/// ```dart
-/// final confirmed = await const SmartBadgeDialog(
-///   title: 'Leave without saving?',
-///   message: 'Your changes will be lost.',
-///   cancelText: 'Cancel',
-/// ).open(context);
-/// ```
-class SmartBadgeDialog extends SmartFeedbackDialog {
-  /// Creates a dialog.
-  const SmartBadgeDialog({
+/// Base of the dialogs with a bright colour and pill-shaped buttons.
+abstract class _SmartToneDialog extends SmartFeedbackDialog {
+  const _SmartToneDialog({
     super.key,
-    this.tone = SmartTone.warning,
-    this.badgeColor,
-    this.confirmKind = SmartActionKind.success,
-    this.cancelKind = SmartActionKind.danger,
+    required this.tone,
+    required this.confirmKind,
+    required this.cancelKind,
     super.icon,
     super.title,
     super.message,
@@ -219,14 +209,14 @@ class SmartBadgeDialog extends SmartFeedbackDialog {
   /// The meaning, which decides the colour, icon and general title.
   final SmartTone tone;
 
-  /// Colour of the badge, if it should not follow [tone].
-  final Color? badgeColor;
-
   /// Look of the confirm button.
   final SmartActionKind confirmKind;
 
   /// Look of the cancel button.
   final SmartActionKind cancelKind;
+
+  /// Colour that replaces the one of [tone].
+  Color? get _color;
 
   @override
   Widget buildIcon(BuildContext context) => Icon(switch (tone) {
@@ -248,8 +238,24 @@ class SmartBadgeDialog extends SmartFeedbackDialog {
   @override
   bool get isAlert => tone == SmartTone.warning || tone == SmartTone.error;
 
-  @override
-  Widget build(BuildContext context) {
+  /// Brighter than the theme, whose colours suit text. The coloured parts are
+  /// decoration: the title says the same.
+  Color _background(BuildContext context) =>
+      _color ??
+      switch (tone) {
+        SmartTone.neutral => Theme.of(context).colorScheme.primary,
+        SmartTone.info => const Color(0xFF3B82F6),
+        SmartTone.success => const Color(0xFF22C55E),
+        SmartTone.warning => const Color(0xFFFBAF1C),
+        SmartTone.error => const Color(0xFFEF4444),
+      };
+
+  Color _foreground(BuildContext context) =>
+      tone == SmartTone.neutral && _color == null
+      ? Theme.of(context).colorScheme.onPrimary
+      : Colors.white;
+
+  Widget _buildFrame(BuildContext context, {Widget? badge, Widget? header}) {
     final texts = SmartDialogLocalizations.of(context);
     final theme = SmartPopupTheme.raw(context);
     return SmartPopupScope(
@@ -264,33 +270,8 @@ class SmartBadgeDialog extends SmartFeedbackDialog {
       ),
       style: SmartPopupScope.maybeOf(context)?.style,
       child: SmartDialogFrame<bool>(
-        badge: ExcludeSemantics(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              // Brighter than the theme, whose colours suit text. The badge is
-              // decoration: the title says the same.
-              color:
-                  badgeColor ??
-                  switch (tone) {
-                    SmartTone.neutral => Theme.of(context).colorScheme.primary,
-                    SmartTone.info => const Color(0xFF3B82F6),
-                    SmartTone.success => const Color(0xFF22C55E),
-                    SmartTone.warning => const Color(0xFFFBAF1C),
-                    SmartTone.error => const Color(0xFFEF4444),
-                  },
-              shape: BoxShape.circle,
-            ),
-            child: IconTheme.merge(
-              data: IconThemeData(
-                color: tone == SmartTone.neutral && badgeColor == null
-                    ? Theme.of(context).colorScheme.onPrimary
-                    : Colors.white,
-                size: 48,
-              ),
-              child: Center(child: icon ?? buildIcon(context)),
-            ),
-          ),
-        ),
+        badge: badge,
+        header: header,
         title: title ?? defaultTitle(texts),
         message: message,
         isAlert: isAlert,
@@ -309,6 +290,152 @@ class SmartBadgeDialog extends SmartFeedbackDialog {
           ),
         ],
         child: content,
+      ),
+    );
+  }
+}
+
+/// A message with a bright badge on its top edge and round, coloured buttons.
+///
+/// ```dart
+/// final confirmed = await const SmartBadgeDialog(
+///   title: 'Leave without saving?',
+///   message: 'Your changes will be lost.',
+///   cancelText: 'Cancel',
+/// ).open(context);
+/// ```
+class SmartBadgeDialog extends _SmartToneDialog {
+  /// Creates a dialog.
+  const SmartBadgeDialog({
+    super.key,
+    super.tone = SmartTone.warning,
+    this.badgeColor,
+    super.confirmKind = SmartActionKind.success,
+    super.cancelKind = SmartActionKind.danger,
+    super.icon,
+    super.title,
+    super.message,
+    super.content,
+    super.confirmText,
+    super.cancelText,
+    super.onConfirm,
+  });
+
+  /// Colour of the badge, if it should not follow [tone].
+  final Color? badgeColor;
+
+  @override
+  Color? get _color => badgeColor;
+
+  @override
+  Widget build(BuildContext context) => _buildFrame(
+    context,
+    badge: ExcludeSemantics(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: _background(context),
+          shape: BoxShape.circle,
+        ),
+        child: IconTheme.merge(
+          data: IconThemeData(color: _foreground(context), size: 48),
+          child: Center(child: icon ?? buildIcon(context)),
+        ),
+      ),
+    ),
+  );
+}
+
+/// A message below a coloured header with an animated icon.
+///
+/// ```dart
+/// final leave = await const SmartHeaderDialog(
+///   title: 'Are you sure?',
+///   message: 'Do you want to log out?',
+///   confirmText: 'Yes',
+///   cancelText: 'No',
+/// ).open(context);
+/// ```
+class SmartHeaderDialog extends _SmartToneDialog {
+  /// Creates a dialog.
+  const SmartHeaderDialog({
+    super.key,
+    super.tone = SmartTone.success,
+    this.headerColor,
+    this.headerHeight = 148,
+    super.confirmKind = SmartActionKind.success,
+    super.cancelKind = SmartActionKind.muted,
+    super.icon,
+    super.title,
+    super.message,
+    super.content,
+    super.confirmText,
+    super.cancelText,
+    super.onConfirm,
+  });
+
+  /// Colour of the header, if it should not follow [tone].
+  final Color? headerColor;
+
+  /// Height of the header.
+  final double headerHeight;
+
+  @override
+  Color? get _color =>
+      headerColor ??
+      (tone == SmartTone.success ? const Color(0xFF2EC4B6) : null);
+
+  @override
+  Widget build(BuildContext context) {
+    final color = _foreground(context);
+    return _buildFrame(
+      context,
+      header: ExcludeSemantics(
+        child: ColoredBox(
+          color: _background(context),
+          child: SizedBox(
+            height: headerHeight,
+            child: Center(
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(
+                  begin: SmartPopupTheme.of(context).reduceMotion ? 1 : 0,
+                  end: 1,
+                ),
+                duration: const Duration(milliseconds: 700),
+                // The ring grows first, then the icon.
+                builder: (context, t, child) => Transform.scale(
+                  scale: const Interval(
+                    0,
+                    0.7,
+                    curve: Curves.easeOutBack,
+                  ).transform(t),
+                  child: Container(
+                    width: 80,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: color.withValues(alpha: 0.6),
+                        width: 3,
+                      ),
+                    ),
+                    child: Transform.scale(
+                      scale: const Interval(
+                        0.35,
+                        1,
+                        curve: Curves.easeOutBack,
+                      ).transform(t),
+                      child: child,
+                    ),
+                  ),
+                ),
+                child: IconTheme.merge(
+                  data: IconThemeData(color: color, size: 48),
+                  child: Center(child: icon ?? buildIcon(context)),
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

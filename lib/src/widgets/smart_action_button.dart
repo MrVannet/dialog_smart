@@ -135,6 +135,11 @@ class _SmartActionButtonState extends State<SmartActionButton> {
         BorderSide(color: colors.outline),
       ),
       SmartActionKind.text => (Colors.transparent, colors.primary, null),
+      SmartActionKind.muted => (
+        Colors.transparent,
+        colors.onSurfaceMuted,
+        null,
+      ),
       SmartActionKind.danger => (colors.error, colors.onError, null),
       SmartActionKind.success => (colors.success, colors.onSuccess, null),
       SmartActionKind.glass => (

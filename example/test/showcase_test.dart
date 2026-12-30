@@ -42,7 +42,7 @@ void main() {
   }
 
   test('every kind of popup is in a gallery', () {
-    expect(dialogDemos.map((demo) => demo.name).toSet(), hasLength(39));
+    expect(dialogDemos.map((demo) => demo.name).toSet(), hasLength(40));
     expect(sheetDemos.map((demo) => demo.name).toSet(), hasLength(24));
     expect(SmartPopupStyle.values, hasLength(9));
   });
