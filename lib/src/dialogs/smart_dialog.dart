@@ -166,6 +166,32 @@ abstract final class SmartDialog {
     cancelText: cancelText,
   ).open(context, _options(style, animation, options));
 
+  /// Shows a message with a badge on the top edge and round, coloured buttons.
+  /// True when the main button was pressed.
+  static Future<bool?> badge(
+    BuildContext context, {
+    SmartTone tone = SmartTone.warning,
+    String? title,
+    String? message,
+    Widget? icon,
+    Color? badgeColor,
+    String? confirmText,
+    String? cancelText,
+    FutureOr<bool> Function()? onConfirm,
+    SmartPopupStyle? style,
+    SmartAnimation? animation,
+    SmartDialogOptions? options,
+  }) => SmartBadgeDialog(
+    tone: tone,
+    title: title,
+    message: message,
+    icon: icon,
+    badgeColor: badgeColor,
+    confirmText: confirmText,
+    cancelText: cancelText,
+    onConfirm: onConfirm,
+  ).open(context, _options(style, animation, options));
+
   /// Asks for a line of text. Null when cancelled.
   static Future<String?> input(
     BuildContext context, {

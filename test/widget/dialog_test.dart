@@ -522,4 +522,98 @@ void main() {
       expect(blur(), findsNothing);
     });
   });
+
+  group('badge dialog', () {
+    // The badge is the circle with the ring, the card is what is below it.
+    Finder badge() => find
+        .ancestor(
+          of: find.byIcon(Icons.priority_high_rounded),
+          matching: find.byType(Container),
+        )
+        .first;
+
+    testWidgets('sits half outside the card and returns the choice', (
+      tester,
+    ) async {
+      final context = await pumpHost(tester);
+      for (final (label, expected) in [('OK', true), ('Cancel', false)]) {
+        final result = SmartDialog.badge(
+          context,
+          message: 'Battery is low',
+          cancelText: 'Cancel',
+        );
+        await settle(tester);
+        expect(find.text('Warning'), findsOneWidget);
+        final card = tester.getRect(find.byType(SmartSurface));
+        final circle = tester.getRect(badge());
+        expect(circle.center.dy, moreOrLessEquals(card.top));
+        expect(circle.center.dx, moreOrLessEquals(card.center.dx));
+        expect(
+          tester.getTopLeft(find.text('Warning')).dy,
+          greaterThan(circle.bottom),
+        );
+        await tester.tap(find.text(label));
+        await settle(tester);
+        expect(await result, expected);
+      }
+    });
+
+    testWidgets('a tap next to the badge dismisses', (tester) async {
+      final context = await pumpHost(tester);
+      final result = SmartDialog.badge(context);
+      await settle(tester);
+      final card = tester.getRect(find.byType(SmartSurface));
+      await tester.tapAt(card.topLeft + const Offset(20, -10));
+      await settle(tester);
+      expect(await result, isNull);
+    });
+
+    testWidgets('is inside a side panel', (tester) async {
+      final context = await pumpHost(tester);
+      unawaited(
+        SmartDialog.badge(
+          context,
+          options: const SmartDialogOptions(
+            layout: SmartDialogLayout.sidePanel,
+          ),
+        ),
+      );
+      await settle(tester);
+      final panel = tester.getRect(find.byType(SmartSurface));
+      final icon = tester.getRect(find.byIcon(Icons.priority_high_rounded));
+      expect(panel.contains(icon.topLeft), isTrue);
+      expect(panel.contains(icon.bottomRight), isTrue);
+    });
+
+    testWidgets('fades with the card', (tester) async {
+      final context = await pumpHost(tester);
+      unawaited(SmartDialog.badge(context, animation: SmartAnimation.fade));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 40));
+      final fade = tester.widget<FadeTransition>(
+        find.ancestor(of: badge(), matching: find.byType(FadeTransition)).first,
+      );
+      expect(fade.opacity.value, lessThan(1));
+      await settle(tester);
+      expect(fade.opacity.value, 1);
+    });
+
+    testWidgets('has an icon and a title for every tone', (tester) async {
+      final context = await pumpHost(tester);
+      for (final (tone, icon, title) in [
+        (SmartTone.neutral, Icons.notifications_rounded, 'Information'),
+        (SmartTone.info, Icons.info_rounded, 'Information'),
+        (SmartTone.success, Icons.check_rounded, 'Success'),
+        (SmartTone.warning, Icons.priority_high_rounded, 'Warning'),
+        (SmartTone.error, Icons.close_rounded, 'Something went wrong'),
+      ]) {
+        unawaited(SmartDialog.badge(context, tone: tone));
+        await settle(tester);
+        expect(find.byIcon(icon), findsOneWidget);
+        expect(find.text(title), findsOneWidget);
+        await tester.tap(find.text('OK'));
+        await settle(tester);
+      }
+    });
+  });
 }

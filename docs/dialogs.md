@@ -5,7 +5,7 @@ such as `product` and `save`, which is in `example/lib/data`. Payments in the
 pictures are mocked.
 
 `SmartDialog` has functions for the common ones: `show`, `confirm`, `success`,
-`error`, `warning`, `info`, `input`, `loading`, `whileLoading`, `progress`,
+`error`, `warning`, `info`, `badge`, `input`, `loading`, `whileLoading`, `progress`,
 `custom`, `fullscreen`, `showData`, `async`, `stream`, `listenable` and
 `paymentResult`.
 
@@ -190,6 +190,20 @@ final result = await const SmartInfoDialog(
   title: 'Version 2 is ready',
   message: 'It installs the next time you start the app.',
   confirmText: 'OK',
+).open(context);
+```
+
+### SmartBadgeDialog
+
+A bright badge on the top edge, with round, coloured buttons.
+
+<img src="../screenshots/dialogs/SmartBadgeDialog.png" width="260" alt="SmartBadgeDialog">
+
+```dart
+final result = await const SmartBadgeDialog(
+  title: 'Leave without saving?',
+  message: 'Your changes will be lost.',
+  cancelText: 'Cancel',
 ).open(context);
 ```
 

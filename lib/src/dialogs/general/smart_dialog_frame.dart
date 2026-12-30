@@ -3,6 +3,7 @@ import 'dart:ui' show SemanticsRole;
 
 import 'package:flutter/material.dart';
 
+import '../../animations/smart_reveal.dart';
 import '../../core/enums/smart_enums.dart';
 import '../../core/presentation/smart_popup.dart';
 import '../../localization/smart_dialog_localizations.dart';
@@ -20,6 +21,8 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
   /// Creates a frame.
   const SmartDialogFrame({
     super.key,
+    this.badge,
+    this.badgeSize = 88,
     this.icon,
     this.title,
     this.message,
@@ -35,6 +38,15 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
     this.isAlert = false,
     this.actionErrorText,
   });
+
+  /// A round widget that sits on the top edge of the dialog, half outside.
+  ///
+  /// The frame draws a ring in the colour of the dialog around it. In a side
+  /// panel or on the full screen, it is shown above the title instead.
+  final Widget? badge;
+
+  /// Diameter of [badge], including the ring.
+  final double badgeSize;
 
   /// Shown above the title.
   final Widget? icon;
@@ -89,8 +101,12 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
     final spec = style.resolve(context);
     final layout = SmartDialogPlacement.of(context);
     final isRoute = SmartPopup.contains(context);
-    final padding =
+    final basePadding =
         this.padding ?? raw.dialog.padding ?? EdgeInsets.all(raw.spacing.xl);
+    final overlaps = badge != null && layout == SmartDialogLayout.centered;
+    final padding = overlaps
+        ? basePadding.copyWith(top: badgeSize / 2 + raw.spacing.md)
+        : basePadding;
 
     final surface = SmartSurface(
       style: style,
@@ -132,7 +148,21 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
                 ? double.infinity
                 : maxWidth ?? raw.dialog.maxWidth,
           ),
-          child: SizedBox(width: double.infinity, child: surface),
+          child: SizedBox(
+            width: double.infinity,
+            child: overlaps
+                ? Stack(
+                    alignment: Alignment.topCenter,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(top: badgeSize / 2),
+                        child: surface,
+                      ),
+                      _buildBadge(context, style),
+                    ],
+                  )
+                : surface,
+          ),
         ),
       ),
     };
@@ -150,12 +180,38 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
     );
   }
 
+  Widget _buildBadge(BuildContext context, SmartPopupStyle style) {
+    final fade = SmartReveal.maybeOf(context)?.animation;
+    final ringed = SmartBrightness(
+      style: style,
+      child: Builder(
+        builder: (context) => Container(
+          width: badgeSize,
+          height: badgeSize,
+          padding: const EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            color:
+                style.resolve(context).color ??
+                SmartPopupTheme.of(context).colors.surface,
+            shape: BoxShape.circle,
+          ),
+          child: badge,
+        ),
+      ),
+    );
+    // The surface fades itself, so the badge has to as well.
+    return fade == null ? ringed : FadeTransition(opacity: fade, child: ringed);
+  }
+
   Widget _buildContent(BuildContext context, EdgeInsets padding) {
     final theme = SmartPopupTheme.of(context);
     final gap = theme.spacing;
     final centered = textAlign == TextAlign.center;
     final fills =
         SmartDialogPlacement.of(context) != SmartDialogLayout.centered;
+    final icon = fills && badge != null
+        ? SizedBox.square(dimension: badgeSize, child: badge)
+        : this.icon;
     final hasHeading = icon != null || title != null || message != null;
     final heading = Column(
       mainAxisSize: MainAxisSize.min,
@@ -163,7 +219,7 @@ class SmartDialogFrame<T extends Object?> extends StatelessWidget {
           ? CrossAxisAlignment.center
           : CrossAxisAlignment.start,
       children: [
-        if (icon != null) ...[icon!, SizedBox(height: gap.lg)],
+        if (icon != null) ...[icon, SizedBox(height: gap.lg)],
         if (title != null)
           Padding(
             // Leaves room for the close button.

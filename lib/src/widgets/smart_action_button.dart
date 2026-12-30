@@ -136,6 +136,7 @@ class _SmartActionButtonState extends State<SmartActionButton> {
       ),
       SmartActionKind.text => (Colors.transparent, colors.primary, null),
       SmartActionKind.danger => (colors.error, colors.onError, null),
+      SmartActionKind.success => (colors.success, colors.onSuccess, null),
       SmartActionKind.glass => (
         Colors.white.withValues(
           alpha: theme.brightness == Brightness.dark ? 0.14 : 0.55,
