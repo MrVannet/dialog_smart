@@ -16,7 +16,8 @@ Xcode 27.2 on an Apple silicon Mac (M4).
 | `flutter pub publish --dry-run` | 0 warnings |
 
 The matrix tests open every dialog and sheet in many window sizes, styles,
-languages and text sizes, and check contrast, labels and target sizes.
+languages and text sizes, and check contrast, labels and target sizes. The contrast
+of the drawn text is only measured on macOS.
 
 ## Platforms
 
@@ -29,7 +30,7 @@ dragging a sheet away, and changing style, brightness and language.
 | iOS | Simulator, debug | 3 of 3 journeys passed on an iPad mini simulator (iOS 27.0). Not run on an iPhone: the iPhone 17 simulator did not get past its start screen |
 | Web | Release | The home screen loads in headless Chrome. Journeys not run |
 | macOS | Debug and profile | 3 of 3 journeys passed |
-| Windows, Linux | Not built: needs those systems | Not run |
+| Windows, Linux | Release, on GitHub Actions | Not run |
 
 ## Performance
 
@@ -54,6 +55,7 @@ costs more.
 
 - Physical devices, apart from starting the app on one phone, and performance on
   phones.
+- The app on Windows and Linux, where it was only built.
 - Memory use. Tests only check that controllers, streams and subscriptions are
   released.
 - Manual use with VoiceOver, TalkBack or other assistive technology. The automated
