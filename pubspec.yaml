@@ -1,0 +1,50 @@
+name: dialog_smart
+description: >-
+  Modern, adaptive and data-driven dialogs, bottom sheets and e-commerce UI
+  components for Flutter, with Liquid Glass and Material 3 styles.
+version: 0.0.1
+repository: https://github.com/MrVannet/dialog_smart
+issue_tracker: https://github.com/MrVannet/dialog_smart/issues
+
+topics:
+  - dialog
+  - bottom-sheet
+  - popup
+  - ecommerce
+  - widgets
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  web:
+  windows:
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_localizations:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+
+screenshots:
+  - description: A sheet, a success dialog and a dark dialog open in turn.
+    path: screenshots/demo.gif
+  - description: Options of a product in a Liquid Glass sheet.
+    path: screenshots/glass_product_sheet.png
+  - description: A cart in a dark glass sheet.
+    path: screenshots/glass_cart_dark.png
+  - description: A product in a Material 3 dialog.
+    path: screenshots/material_product_dialog.png
+  - description: The cart as a side panel on a desktop.
+    path: screenshots/side_panel_desktop.png
